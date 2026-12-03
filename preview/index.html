@@ -3279,9 +3279,9 @@ function drawFire(dt, t) {
   ctx.scale(1, 0.46);
   const R = W * 0.85;
   const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
-  halo.addColorStop(0, 'rgba(255,170,78,0.20)');
-  halo.addColorStop(0.34, 'rgba(232,108,34,0.08)');
-  halo.addColorStop(0.7, 'rgba(160,52,12,0.022)');
+  halo.addColorStop(0, 'rgba(255,170,78,0.13)');
+  halo.addColorStop(0.34, 'rgba(232,108,34,0.055)');
+  halo.addColorStop(0.7, 'rgba(160,52,12,0.016)');
   halo.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = halo;
   ctx.beginPath();
@@ -3317,7 +3317,7 @@ function drawFire(dt, t) {
   const flick = 0.92 + 0.05 * Math.sin(t * 6.1) + 0.03 * Math.sin(t * 13.7);
   const S = fireSprites();
   const jets = [-0.085, -0.028, 0.03, 0.088];
-  MUNG.acc = (MUNG.acc || 0) + 76 * dt;
+  MUNG.acc = (MUNG.acc || 0) + 95 * dt;
   const spawnN = Math.floor(MUNG.acc);
   MUNG.acc -= spawnN;
   for (let i = 0; i < spawnN; i++) {
@@ -3331,7 +3331,7 @@ function drawFire(dt, t) {
       vy: -H * (0.42 + Math.random() * 0.30) * scale * flick,
       age: 0,
       max: (0.5 + Math.random() * 0.55) * (0.72 + scale * 0.5),
-      r: H * (0.019 + Math.random() * 0.025) * (0.55 + scale * 0.65),
+      r: H * (0.012 + Math.random() * 0.017) * (0.55 + scale * 0.65),
       wob: Math.random() * 6.28
     });
   }
@@ -3347,13 +3347,60 @@ function drawFire(dt, t) {
     p.vy *= (1 - 0.5 * dt);
     p.r += p.r * 1.25 * dt;
     const idx = Math.min(S.length - 1, Math.floor(k * S.length));
-    const a = Math.pow(1 - k, 1.35) * 0.27 * (0.88 + 0.12 * Math.sin(t * 9 + p.wob));
+    const a = Math.pow(1 - k, 1.35) * 0.22 * (0.88 + 0.12 * Math.sin(t * 9 + p.wob));
     ctx.globalAlpha = Math.max(0, a);
     const rx = p.r, ry = p.r * 1.5;
     ctx.drawImage(S[idx], p.x - rx, p.y - ry, rx * 2, ry * 2);
     return true;
   });
   ctx.globalAlpha = 1;
+
+  /* 불꽃 혀 — 휘어 오르는 불길 */
+  const tongues = [
+    { k: -0.135, h: 0.30, w: 0.036, tip: -0.05, ph: 0.4 },
+    { k: -0.062, h: 0.44, w: 0.052, tip: 0.03, ph: 1.7 },
+    { k: 0.004, h: 0.55, w: 0.058, tip: 0.00, ph: 3.1 },
+    { k: 0.070, h: 0.42, w: 0.048, tip: -0.04, ph: 4.4 },
+    { k: 0.134, h: 0.28, w: 0.032, tip: 0.05, ph: 5.6 }
+  ];
+  tongues.forEach(tg => {
+    const h = H * tg.h * flick * (0.9 + 0.1 * Math.sin(t * 4.1 + tg.ph));
+    const w = W * tg.w * (0.92 + 0.08 * Math.sin(t * 3.3 + tg.ph));
+    const bx = cx + tg.k * W + Math.sin(t * 1.7 + tg.ph) * W * 0.006;
+    const tipX = bx + tg.tip * W + Math.sin(t * 2.9 + tg.ph) * W * 0.012;
+    const tipY = baseY - h;
+    const grad = ctx.createLinearGradient(0, baseY, 0, tipY);
+    grad.addColorStop(0, 'rgba(255,252,235,0.82)');
+    grad.addColorStop(0.24, 'rgba(255,214,120,0.60)');
+    grad.addColorStop(0.58, 'rgba(250,140,44,0.36)');
+    grad.addColorStop(0.85, 'rgba(196,56,14,0.11)');
+    grad.addColorStop(1, 'rgba(150,30,6,0)');
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,140,45,0.45)';
+    ctx.shadowBlur = Math.max(10, H * 0.045);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(bx - w, baseY);
+    ctx.bezierCurveTo(bx - w * 1.25, baseY - h * 0.42, tipX - w * 0.42, baseY - h * 0.78, tipX, tipY);
+    ctx.bezierCurveTo(tipX + w * 0.52, baseY - h * 0.70, bx + w * 1.05, baseY - h * 0.38, bx + w, baseY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  });
+
+  /* 속불 */
+  const ch2 = H * 0.30 * flick, cw2 = W * 0.028;
+  const cg2 = ctx.createLinearGradient(0, baseY, 0, baseY - ch2);
+  cg2.addColorStop(0, 'rgba(255,255,248,0.9)');
+  cg2.addColorStop(0.5, 'rgba(255,242,180,0.5)');
+  cg2.addColorStop(1, 'rgba(255,210,110,0)');
+  ctx.fillStyle = cg2;
+  ctx.beginPath();
+  ctx.moveTo(cx - cw2, baseY - logW * 0.2);
+  ctx.bezierCurveTo(cx - cw2 * 1.2, baseY - ch2 * 0.45, cx - cw2 * 0.3, baseY - ch2 * 0.8, cx, baseY - ch2);
+  ctx.bezierCurveTo(cx + cw2 * 0.3, baseY - ch2 * 0.8, cx + cw2 * 1.2, baseY - ch2 * 0.45, cx + cw2, baseY - logW * 0.2);
+  ctx.closePath();
+  ctx.fill();
 
   /* 바닥 불빛 */
   const fc = ctx.createRadialGradient(cx, baseY, 2, cx, baseY, W * 0.18);
