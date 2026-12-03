@@ -2155,12 +2155,12 @@ function chartGridHTML(ch) {
   const head = `<div class="cg-row cg-head"><span class="cg-lab"></span>${cols.map(c => `<span>${c[1]}</span>`).join('')}</div>`;
   const sipG = `<div class="cg-row cg-sip"><span class="cg-lab">Ten Gods</span>${cols.map(([k]) =>
     `<span>${ch.p[k] ? ch.sip[k].gan : '—'}</span>`).join('')}</div>`;
-  const ganRow = `<div class="cg-row cg-big"><span class="cg-lab">Heavenly stems</span>${cols.map(([k]) => {
+  const ganRow = `<div class="cg-row cg-big"><span class="cg-lab">Stems</span>${cols.map(([k]) => {
     const p = ch.p[k];
     return p ? `<span><b style="color:${EL[GAN_EL[p.g]].hex}">${GAN_H[p.g]}</b><i>${GAN[p.g]} · ${EL[GAN_EL[p.g]].key}</i></span>`
              : `<span class="cg-none"><b>?</b><i>unknown</i></span>`;
   }).join('')}</div>`;
-  const jiRow = `<div class="cg-row cg-big"><span class="cg-lab">Earthly branches</span>${cols.map(([k]) => {
+  const jiRow = `<div class="cg-row cg-big"><span class="cg-lab">Branches</span>${cols.map(([k]) => {
     const p = ch.p[k];
     return p ? `<span><b style="color:${EL[JI_EL[p.j]].hex}">${JI_H[p.j]}</b><i>${JI[p.j]} · ${EL[JI_EL[p.j]].key}</i></span>`
              : `<span class="cg-none"><b>?</b><i>unknown</i></span>`;
