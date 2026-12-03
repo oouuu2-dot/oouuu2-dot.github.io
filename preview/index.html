@@ -3292,53 +3292,49 @@ function drawFire(dt, t) {
   ctx.fill();
   ctx.restore();
 
-  /* 불꽃 혀 */
+  /* 불꽃 혀 — 뒤쪽 큰 불길과 앞쪽 밝은 속불 */
   const flick = 0.92 + 0.05 * Math.sin(t * 6.1) + 0.03 * Math.sin(t * 13.7);
-  const tongues = 7;
-  for (let i = 0; i < tongues; i++) {
-    const k = (i / (tongues - 1)) - 0.5;
-    const ph = i * 1.35;
-    const hgt = H * (0.36 - Math.abs(k) * 0.36) * flick * (0.84 + 0.16 * Math.sin(t * 3.3 + ph));
-    const w = W * (0.062 - Math.abs(k) * 0.036) * (0.9 + 0.1 * Math.sin(t * 2.4 + ph));
-    const baseX = cx + k * W * 0.30;
-    const sway = Math.sin(t * 2.1 + ph) * W * 0.016;
-    const tipX = baseX + sway * 1.6 + k * W * 0.05, tipY = baseY - hgt;
-    const fg = ctx.createLinearGradient(0, baseY, 0, tipY);
-    fg.addColorStop(0, 'rgba(255,248,214,0.92)');
-    fg.addColorStop(0.18, 'rgba(255,205,92,0.78)');
-    fg.addColorStop(0.48, 'rgba(247,126,38,0.5)');
-    fg.addColorStop(0.8, 'rgba(196,54,14,0.16)');
-    fg.addColorStop(1, 'rgba(150,30,6,0)');
-    ctx.fillStyle = fg;
-    ctx.beginPath();
-    ctx.moveTo(baseX - w, baseY);
-    ctx.bezierCurveTo(baseX - w * 1.15, baseY - hgt * 0.36, tipX - w * 0.55, baseY - hgt * 0.74, tipX, tipY);
-    ctx.bezierCurveTo(tipX + w * 0.55, baseY - hgt * 0.74, baseX + w * 1.15, baseY - hgt * 0.36, baseX + w, baseY);
-    ctx.closePath();
-    ctx.fill();
+  for (let layer = 0; layer < 2; layer++) {
+    const tongues = layer === 0 ? 6 : 5;
+    for (let i = 0; i < tongues; i++) {
+      const k = (i / (tongues - 1)) - 0.5;
+      const ph = i * 1.35 + layer * 2.2;
+      const spread = layer === 0 ? 0.34 : 0.20;
+      const tall = layer === 0 ? 1 : 0.58;
+      const hgt = H * (0.44 - Math.abs(k) * 0.42) * tall * flick * (0.8 + 0.2 * Math.sin(t * 3.3 + ph));
+      const w = W * (0.052 - Math.abs(k) * 0.026) * (layer === 0 ? 1.25 : 0.8) * (0.9 + 0.1 * Math.sin(t * 2.4 + ph));
+      const baseX = cx + k * W * spread;
+      const tipX = baseX + Math.sin(t * 2.3 + ph) * W * 0.022 * (0.5 + Math.abs(k)) + k * W * 0.06;
+      const tipY = baseY - hgt;
+      const fg = ctx.createLinearGradient(0, baseY, 0, tipY);
+      if (layer === 0) {
+        fg.addColorStop(0, 'rgba(255,196,92,0.72)');
+        fg.addColorStop(0.3, 'rgba(250,132,42,0.5)');
+        fg.addColorStop(0.66, 'rgba(214,62,16,0.22)');
+        fg.addColorStop(1, 'rgba(150,28,6,0)');
+      } else {
+        fg.addColorStop(0, 'rgba(255,255,236,0.95)');
+        fg.addColorStop(0.35, 'rgba(255,226,140,0.72)');
+        fg.addColorStop(0.75, 'rgba(255,168,60,0.28)');
+        fg.addColorStop(1, 'rgba(255,140,40,0)');
+      }
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.moveTo(baseX - w * 0.55, baseY);
+      ctx.bezierCurveTo(baseX - w * 1.10, baseY - hgt * 0.34, tipX - w * 0.18, baseY - hgt * 0.74, tipX, tipY);
+      ctx.bezierCurveTo(tipX + w * 0.18, baseY - hgt * 0.74, baseX + w * 1.10, baseY - hgt * 0.34, baseX + w * 0.55, baseY);
+      ctx.closePath();
+      ctx.fill();
+    }
   }
 
-  /* 심지(밝은 속불) */
-  const coreW = W * 0.075, coreH = H * 0.16 * flick;
-  const cg = ctx.createLinearGradient(0, baseY, 0, baseY - coreH);
-  cg.addColorStop(0, 'rgba(255,255,246,0.95)');
-  cg.addColorStop(0.55, 'rgba(255,236,166,0.55)');
-  cg.addColorStop(1, 'rgba(255,190,90,0)');
-  ctx.fillStyle = cg;
-  ctx.beginPath();
-  ctx.moveTo(cx - coreW, baseY);
-  ctx.bezierCurveTo(cx - coreW * 1.1, baseY - coreH * 0.5, cx - coreW * 0.35, baseY - coreH * 0.85, cx, baseY - coreH);
-  ctx.bezierCurveTo(cx + coreW * 0.35, baseY - coreH * 0.85, cx + coreW * 1.1, baseY - coreH * 0.5, cx + coreW, baseY);
-  ctx.closePath();
-  ctx.fill();
-
   /* 바닥 불빛 */
-  const fc = ctx.createRadialGradient(cx, baseY, 2, cx, baseY, W * 0.20);
-  fc.addColorStop(0, 'rgba(255,214,140,0.55)');
+  const fc = ctx.createRadialGradient(cx, baseY, 2, cx, baseY, W * 0.18);
+  fc.addColorStop(0, 'rgba(255,206,126,0.34)');
   fc.addColorStop(1, 'rgba(255,140,40,0)');
   ctx.fillStyle = fc;
   ctx.beginPath();
-  ctx.ellipse(cx, baseY, W * 0.20, H * 0.035, 0, 0, 6.2832);
+  ctx.ellipse(cx, baseY, W * 0.18, H * 0.03, 0, 0, 6.2832);
   ctx.fill();
 
   /* 불티 */
