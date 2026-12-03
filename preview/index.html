@@ -3141,7 +3141,7 @@ async function shareBujeok() {
    ------------------------------------------------------------ */
 const MUNG = {
   mode: 'fire', on: false, raf: 0, last: 0, w: 0, h: 0,
-  stars: [], sparks: [], fireflies: [],
+  stars: [], sparks: [], embers: [], acc: 0, fireflies: [],
   sound: false, ac: null, master: null, nodes: [], crackles: 0,
   noiseBuf: null, whiteBuf: null, crackleTimer: 0,
   timerEnd: 0, timerTick: 0
@@ -3204,8 +3204,7 @@ function mungLoop(ts) {
   MUNG.raf = requestAnimationFrame(mungLoop);
 }
 
-function updateSparks(dt, cx, baseY, W, H) {
-  MUNG.sparks.push({
+function updateSparks(dt, cx, baseY, W, H) {  MUNG.sparks.push({
     x: cx + (Math.random() - 0.5) * W * 0.13,
     y: baseY - Math.random() * H * 0.14,
     vx: (Math.random() - 0.5) * W * 0.05,
@@ -3220,6 +3219,27 @@ function updateSparks(dt, cx, baseY, W, H) {
     s.vy += H * 0.035 * dt;
     return s.life < s.max;
   });
+}
+
+/* 불빛 입자 스프라이트 (한 번만 캐시) */
+const FIRE_PAL = ['255,252,238', '255,238,180', '255,198,104', '255,150,52', '232,92,24', '164,44,10'];
+let FIRE_SPRITES = null;
+function fireSprites() {
+  if (FIRE_SPRITES) return FIRE_SPRITES;
+  FIRE_SPRITES = FIRE_PAL.map(rgb => {
+    const s = 72;
+    const c = document.createElement('canvas');
+    c.width = s; c.height = s;
+    const g = c.getContext('2d');
+    const rg = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    rg.addColorStop(0, 'rgba(' + rgb + ',1)');
+    rg.addColorStop(0.38, 'rgba(' + rgb + ',0.42)');
+    rg.addColorStop(1, 'rgba(' + rgb + ',0)');
+    g.fillStyle = rg;
+    g.fillRect(0, 0, s, s);
+    return c;
+  });
+  return FIRE_SPRITES;
 }
 
 function drawFire(dt, t) {
@@ -3292,45 +3312,49 @@ function drawFire(dt, t) {
   ctx.fill();
   ctx.restore();
 
-  /* 불꽃 혀 — 뒤쪽 큰 불길과 앞쪽 밝은 속불 */
+  /* 불꽃 — 부드러운 불티 입자로 태운다 */
   const flick = 0.92 + 0.05 * Math.sin(t * 6.1) + 0.03 * Math.sin(t * 13.7);
-  for (let layer = 0; layer < 2; layer++) {
-    const tongues = layer === 0 ? 6 : 5;
-    for (let i = 0; i < tongues; i++) {
-      const k = (i / (tongues - 1)) - 0.5;
-      const ph = i * 1.35 + layer * 2.2;
-      const spread = layer === 0 ? 0.34 : 0.20;
-      const tall = layer === 0 ? 1 : 0.58;
-      const hgt = H * (0.44 - Math.abs(k) * 0.42) * tall * flick * (0.8 + 0.2 * Math.sin(t * 3.3 + ph));
-      const w = W * (0.052 - Math.abs(k) * 0.026) * (layer === 0 ? 1.25 : 0.8) * (0.9 + 0.1 * Math.sin(t * 2.4 + ph));
-      const baseX = cx + k * W * spread;
-      const tipX = baseX + Math.sin(t * 2.3 + ph) * W * 0.022 * (0.5 + Math.abs(k)) + k * W * 0.06;
-      const tipY = baseY - hgt;
-      const fg = ctx.createLinearGradient(0, baseY, 0, tipY);
-      if (layer === 0) {
-        fg.addColorStop(0, 'rgba(255,196,92,0.72)');
-        fg.addColorStop(0.3, 'rgba(250,132,42,0.5)');
-        fg.addColorStop(0.66, 'rgba(214,62,16,0.22)');
-        fg.addColorStop(1, 'rgba(150,28,6,0)');
-      } else {
-        fg.addColorStop(0, 'rgba(255,255,236,0.95)');
-        fg.addColorStop(0.35, 'rgba(255,226,140,0.72)');
-        fg.addColorStop(0.75, 'rgba(255,168,60,0.28)');
-        fg.addColorStop(1, 'rgba(255,140,40,0)');
-      }
-      ctx.fillStyle = fg;
-      ctx.beginPath();
-      ctx.moveTo(baseX - w * 0.55, baseY);
-      ctx.bezierCurveTo(baseX - w * 1.10, baseY - hgt * 0.34, tipX - w * 0.18, baseY - hgt * 0.74, tipX, tipY);
-      ctx.bezierCurveTo(tipX + w * 0.18, baseY - hgt * 0.74, baseX + w * 1.10, baseY - hgt * 0.34, baseX + w * 0.55, baseY);
-      ctx.closePath();
-      ctx.fill();
-    }
+
+  const S = fireSprites();
+  MUNG.acc = (MUNG.acc || 0) + 58 * dt;
+  const spawnN = Math.floor(MUNG.acc);
+  MUNG.acc -= spawnN;
+  for (let i = 0; i < spawnN; i++) {
+    const k = Math.random() - 0.5;
+    MUNG.embers.push({
+      x: cx + k * W * 0.16 + (Math.random() - 0.5) * W * 0.03,
+      y: baseY - Math.random() * H * 0.02,
+      vx: (Math.random() - 0.5) * W * 0.05,
+      vy: -H * (0.38 + Math.random() * 0.34) * (1 - Math.abs(k) * 0.45) * flick,
+      age: 0,
+      max: 0.62 + Math.random() * 0.62,
+      r: H * (0.035 + Math.random() * 0.045) * (1 - Math.abs(k) * 0.3),
+      wob: Math.random() * 6.28
+    });
   }
+  if (MUNG.embers.length > 150) MUNG.embers.splice(0, MUNG.embers.length - 150);
+
+  ctx.globalCompositeOperation = 'lighter';
+  MUNG.embers = MUNG.embers.filter(p => {
+    p.age += dt;
+    const k = p.age / p.max;
+    if (k >= 1) return false;
+    p.x += (p.vx + Math.sin(p.age * 5 + p.wob) * W * 0.055) * dt;
+    p.y += p.vy * dt;
+    p.vy *= (1 - 0.55 * dt);
+    p.r += p.r * 1.5 * dt;
+    const idx = Math.min(S.length - 1, Math.floor(k * S.length));
+    const a = (1 - k) * (0.20 - 0.09 * k) * (0.85 + 0.15 * Math.sin(t * 8.5 + p.wob));
+    ctx.globalAlpha = Math.max(0, a);
+    const rx = p.r, ry = p.r * 1.45;
+    ctx.drawImage(S[idx], p.x - rx, p.y - ry, rx * 2, ry * 2);
+    return true;
+  });
+  ctx.globalAlpha = 1;
 
   /* 바닥 불빛 */
   const fc = ctx.createRadialGradient(cx, baseY, 2, cx, baseY, W * 0.18);
-  fc.addColorStop(0, 'rgba(255,206,126,0.34)');
+  fc.addColorStop(0, 'rgba(255,206,126,0.30)');
   fc.addColorStop(1, 'rgba(255,140,40,0)');
   ctx.fillStyle = fc;
   ctx.beginPath();
@@ -3701,6 +3725,8 @@ function setMungMode(mode) {
   if (MUNG.mode === next) return;
   MUNG.mode = next;
   MUNG.sparks = [];
+  MUNG.embers = [];
+  MUNG.acc = 0;
   const stage = mungStage();
   if (stage) stage.dataset.mode = next;
   const cv = mungCanvasEl();
