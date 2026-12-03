@@ -1003,7 +1003,7 @@ body.modal-open{overflow:hidden}
     <!-- ADSENSE_SLOT_2_MID : 결과 중간 (사주 명식 아래 · 탭 위) -->
     <div class="ad-slot" id="ad-mid"></div>
 
-    <div class="tabs" role="tablist" aria-label="사주 결과 메뉴">
+    <div class="tabs" id="tabsMain" role="tablist" aria-label="사주 결과 메뉴">
       <button class="tab" role="tab" aria-selected="true" aria-controls="panel-today" id="tab-today" data-tab="today"><span class="t-ic">☀</span>오늘의 운세</button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="panel-saju" id="tab-saju" data-tab="saju"><span class="t-ic">命</span>정통 사주·오행</button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="panel-year" id="tab-year" data-tab="year"><span class="t-ic">年</span>2026 신년운세</button>
@@ -2804,9 +2804,9 @@ function bzRound(ctx, x, y, w, h, r) {
    1. 맞춤 부적 — 1080×1920 캔버스
    ------------------------------------------------------------ */
 const BUJEOK_THEMES = [
-  { key: 'wealth', label: '재물', hanja: '財', main: '財', sub: '金運大吉', spell: ['財', '寶', '充', '滿'], tail: '재물 · 금전운' },
+  { key: 'wealth', label: '재물', hanja: '財', main: '財', sub: '金運大吉', spell: ['金', '玉', '滿', '堂'], tail: '재물 · 금전운' },
   { key: 'health', label: '건강', hanja: '壽', main: '壽', sub: '無病長壽', spell: ['健', '康', '平', '安'], tail: '건강 · 회복' },
-  { key: 'love', label: '연애', hanja: '緣', main: '緣', sub: '良緣成就', spell: ['良', '緣', '成', '就'], tail: '연애 · 인연' },
+  { key: 'love', label: '연애', hanja: '緣', main: '緣', sub: '良緣成就', spell: ['天', '作', '之', '合'], tail: '연애 · 인연' },
   { key: 'pass', label: '합격·취업', hanja: '成', main: '成', sub: '合格必勝', spell: ['合', '格', '必', '勝'], tail: '합격 · 취업 · 일' }
 ];
 const BZ_SERIF = '"Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo","Noto Serif KR",serif';
@@ -2878,20 +2878,16 @@ function drawBujeok() {
   ctx.restore();
 
   /* ---- 주문 문자 (사방) ---- */
-  const R = 322;
+  const R = 318;
   ctx.save();
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   theme.spell.forEach((ch, i) => {
     const a = -Math.PI / 2 + i * Math.PI / 2;
     const x = W / 2 + Math.cos(a) * R, y = cy + Math.sin(a) * R;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(a + Math.PI / 2);
-    ctx.font = '400 88px ' + BZ_SERIF;
-    ctx.fillStyle = bzA(el.hex, 0.48);
-    ctx.fillText(ch, 0, 0);
-    ctx.restore();
+    ctx.font = '400 74px ' + BZ_SERIF;
+    ctx.fillStyle = bzA(el.hex, 0.42);
+    ctx.fillText(ch, x, y);
   });
   ctx.restore();
 
@@ -2976,12 +2972,12 @@ function drawBujeok() {
   ctx.fillStyle = bzA(el.hex, 0.8);
   ctx.fillText('天 機 符', W / 2, m + 108);
 
-  /* ---- 오른쪽 세로 주문 ---- */
+  /* ---- 왼쪽 세로 주문 ---- */
   const vtxt = ('補' + el.hanja + '氣').split('');
-  ctx.font = '400 34px ' + BZ_SERIF;
-  ctx.fillStyle = bzA(el.hex, 0.45);
+  ctx.font = '400 32px ' + BZ_SERIF;
+  ctx.fillStyle = bzA(el.hex, 0.42);
   vtxt.forEach((ch, i) => {
-    ctx.fillText(ch, W - m - 58, H * 0.24 + i * 52);
+    ctx.fillText(ch, m + 58, H * 0.30 + i * 48);
   });
 
   /* ---- 날짜 ---- */
@@ -3242,85 +3238,107 @@ function drawFire(dt, t) {
 
   MUNG.stars.forEach(s => {
     const a = s.a * (0.45 + 0.55 * Math.sin(t * 1.1 + s.p));
-    ctx.fillStyle = 'rgba(255,236,205,' + (a * 0.32).toFixed(3) + ')';
+    ctx.fillStyle = 'rgba(255,236,205,' + (a * 0.30).toFixed(3) + ')';
     ctx.beginPath();
     ctx.arc(s.x, s.y, s.r, 0, 6.2832);
     ctx.fill();
   });
 
-  const gr = ctx.createLinearGradient(0, baseY - H * 0.06, 0, H);
+  const gr = ctx.createLinearGradient(0, baseY - H * 0.10, 0, H);
   gr.addColorStop(0, 'rgba(26,17,11,0)');
-  gr.addColorStop(0.55, 'rgba(20,13,9,0.92)');
+  gr.addColorStop(0.6, 'rgba(20,13,9,0.9)');
   gr.addColorStop(1, '#080605');
   ctx.fillStyle = gr;
-  ctx.fillRect(0, baseY - H * 0.06, W, H - baseY + H * 0.06);
+  ctx.fillRect(0, baseY - H * 0.10, W, H - baseY + H * 0.10);
 
   /* 장작 */
   ctx.save();
-  ctx.translate(cx, baseY + 8);
+  ctx.translate(cx, baseY + 2);
   ctx.lineCap = 'round';
-  [[-0.26, 1], [0.26, -1], [0, 0.1]].forEach(row => {
+  const logW = Math.max(9, H * 0.030), logL = W * 0.155;
+  [[0.30], [-0.26]].forEach(row => {
     ctx.save();
     ctx.rotate(row[0]);
-    ctx.strokeStyle = '#1a110a';
-    ctx.lineWidth = Math.max(10, H * 0.026);
+    ctx.strokeStyle = '#150e09';
+    ctx.lineWidth = logW;
     ctx.beginPath();
-    ctx.moveTo(-W * 0.20, 0);
-    ctx.lineTo(W * 0.20, 0);
+    ctx.moveTo(-logL, 0);
+    ctx.lineTo(logL, 0);
     ctx.stroke();
-    ctx.strokeStyle = 'rgba(226,96,32,0.30)';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(196,120,54,0.42)';
+    ctx.lineWidth = Math.max(2, logW * 0.16);
     ctx.beginPath();
-    ctx.moveTo(-W * 0.17, -1);
-    ctx.lineTo(W * 0.17, -1);
+    ctx.moveTo(-logL + 8, -logW * 0.26);
+    ctx.lineTo(logL - 8, -logW * 0.26);
     ctx.stroke();
     ctx.restore();
   });
   ctx.restore();
 
-  /* 발광 */
+  /* 불빛 (타원 없이 자연스럽게) */
+  ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  const flick = 0.92 + 0.05 * Math.sin(t * 6.1) + 0.03 * Math.sin(t * 13.7);
-  const halo = ctx.createRadialGradient(cx, baseY - H * 0.06, H * 0.02, cx, baseY - H * 0.06, W * 0.72);
-  halo.addColorStop(0, 'rgba(255,168,70,0.32)');
-  halo.addColorStop(0.35, 'rgba(235,96,30,0.12)');
+  ctx.translate(cx, baseY - H * 0.18);
+  ctx.scale(1, 0.44);
+  const R = W * 0.95;
+  const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+  halo.addColorStop(0, 'rgba(255,172,80,0.30)');
+  halo.addColorStop(0.3, 'rgba(236,112,36,0.12)');
+  halo.addColorStop(0.62, 'rgba(180,60,15,0.035)');
   halo.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = halo;
   ctx.beginPath();
-  ctx.ellipse(cx, baseY - H * 0.06, W * 0.72, H * 0.32, 0, 0, 6.2832);
+  ctx.arc(0, 0, R, 0, 6.2832);
   ctx.fill();
+  ctx.restore();
 
-  /* 불꽃 */
-  const tongues = 5;
+  /* 불꽃 혀 */
+  const flick = 0.92 + 0.05 * Math.sin(t * 6.1) + 0.03 * Math.sin(t * 13.7);
+  const tongues = 7;
   for (let i = 0; i < tongues; i++) {
-    const k = i / (tongues - 1) - 0.5;
-    const phase = i * 2.1;
-    const hgt = H * (0.26 + 0.10 * Math.cos(k * 3.1)) * flick * (0.86 + 0.14 * Math.sin(t * 3.4 + phase));
-    const wid = W * (0.20 - 0.055 * Math.abs(k)) * (0.9 + 0.1 * Math.sin(t * 2.2 + phase));
-    const sway = Math.sin(t * 2.6 + phase) * W * 0.03 + k * W * 0.16;
-    const tipX = cx + sway * 1.35, tipY = baseY - hgt;
+    const k = (i / (tongues - 1)) - 0.5;
+    const ph = i * 1.35;
+    const hgt = H * (0.36 - Math.abs(k) * 0.36) * flick * (0.84 + 0.16 * Math.sin(t * 3.3 + ph));
+    const w = W * (0.062 - Math.abs(k) * 0.036) * (0.9 + 0.1 * Math.sin(t * 2.4 + ph));
+    const baseX = cx + k * W * 0.30;
+    const sway = Math.sin(t * 2.1 + ph) * W * 0.016;
+    const tipX = baseX + sway * 1.6 + k * W * 0.05, tipY = baseY - hgt;
     const fg = ctx.createLinearGradient(0, baseY, 0, tipY);
-    fg.addColorStop(0, 'rgba(255,246,205,0.90)');
-    fg.addColorStop(0.22, 'rgba(255,196,80,0.72)');
-    fg.addColorStop(0.55, 'rgba(245,120,35,0.42)');
-    fg.addColorStop(1, 'rgba(180,40,10,0)');
+    fg.addColorStop(0, 'rgba(255,248,214,0.92)');
+    fg.addColorStop(0.18, 'rgba(255,205,92,0.78)');
+    fg.addColorStop(0.48, 'rgba(247,126,38,0.5)');
+    fg.addColorStop(0.8, 'rgba(196,54,14,0.16)');
+    fg.addColorStop(1, 'rgba(150,30,6,0)');
     ctx.fillStyle = fg;
     ctx.beginPath();
-    ctx.moveTo(cx + sway - wid * 0.5, baseY);
-    ctx.bezierCurveTo(cx + sway - wid * 0.30, baseY - hgt * 0.42, tipX - wid * 0.22, baseY - hgt * 0.72, tipX, tipY);
-    ctx.bezierCurveTo(tipX + wid * 0.26, baseY - hgt * 0.66, cx + sway + wid * 0.42, baseY - hgt * 0.34, cx + sway + wid * 0.5, baseY);
+    ctx.moveTo(baseX - w, baseY);
+    ctx.bezierCurveTo(baseX - w * 1.15, baseY - hgt * 0.36, tipX - w * 0.55, baseY - hgt * 0.74, tipX, tipY);
+    ctx.bezierCurveTo(tipX + w * 0.55, baseY - hgt * 0.74, baseX + w * 1.15, baseY - hgt * 0.36, baseX + w, baseY);
     ctx.closePath();
     ctx.fill();
   }
 
-  /* 심지 */
-  const core = ctx.createRadialGradient(cx, baseY - H * 0.07, 2, cx, baseY - H * 0.07, H * 0.095);
-  core.addColorStop(0, 'rgba(255,255,240,0.92)');
-  core.addColorStop(0.5, 'rgba(255,220,140,0.48)');
-  core.addColorStop(1, 'rgba(255,160,60,0)');
-  ctx.fillStyle = core;
+  /* 심지(밝은 속불) */
+  const coreW = W * 0.075, coreH = H * 0.16 * flick;
+  const cg = ctx.createLinearGradient(0, baseY, 0, baseY - coreH);
+  cg.addColorStop(0, 'rgba(255,255,246,0.95)');
+  cg.addColorStop(0.55, 'rgba(255,236,166,0.55)');
+  cg.addColorStop(1, 'rgba(255,190,90,0)');
+  ctx.fillStyle = cg;
   ctx.beginPath();
-  ctx.ellipse(cx, baseY - H * 0.07, H * 0.075, H * 0.095, 0, 0, 6.2832);
+  ctx.moveTo(cx - coreW, baseY);
+  ctx.bezierCurveTo(cx - coreW * 1.1, baseY - coreH * 0.5, cx - coreW * 0.35, baseY - coreH * 0.85, cx, baseY - coreH);
+  ctx.bezierCurveTo(cx + coreW * 0.35, baseY - coreH * 0.85, cx + coreW * 1.1, baseY - coreH * 0.5, cx + coreW, baseY);
+  ctx.closePath();
+  ctx.fill();
+
+  /* 바닥 불빛 */
+  const fc = ctx.createRadialGradient(cx, baseY, 2, cx, baseY, W * 0.20);
+  fc.addColorStop(0, 'rgba(255,214,140,0.55)');
+  fc.addColorStop(1, 'rgba(255,140,40,0)');
+  ctx.fillStyle = fc;
+  ctx.beginPath();
+  ctx.ellipse(cx, baseY, W * 0.20, H * 0.035, 0, 0, 6.2832);
   ctx.fill();
 
   /* 불티 */
@@ -3408,16 +3426,17 @@ function drawWater(dt, t) {
   ctx.fillRect(0, hy, W, H - hy);
 
   /* 물결 */
-  const rows = 32;
+  const rows = 34;
   for (let i = 0; i < rows; i++) {
     const p = i / (rows - 1);
     const y = hy + Math.pow(p, 1.5) * (H - hy);
-    const amp = 1.0 + p * 7;
-    ctx.strokeStyle = 'rgba(140,180,235,' + (0.05 + (1 - p) * 0.12).toFixed(3) + ')';
-    ctx.lineWidth = 0.7 + p * 1.5;
+    const amp = 1.2 + p * 10;
+    const freq = 0.009 + p * 0.026;
+    ctx.strokeStyle = 'rgba(140,180,235,' + (0.05 + (1 - p) * 0.13).toFixed(3) + ')';
+    ctx.lineWidth = 0.7 + p * 1.6;
     ctx.beginPath();
-    for (let x = 0; x <= W + 10; x += 10) {
-      const yy = y + Math.sin(x * 0.019 + t * (0.8 + p * 1.1) + i * 0.6) * amp * (0.6 + 0.4 * Math.sin(t * 0.5 + i * 0.4));
+    for (let x = 0; x <= W + 12; x += 8) {
+      const yy = y + Math.sin(x * freq + t * (0.7 + p * 1.3) + i * 0.9) * amp * (0.55 + 0.45 * Math.sin(t * 0.55 + i * 0.5));
       if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
     }
     ctx.stroke();
@@ -3425,16 +3444,27 @@ function drawWater(dt, t) {
 
   /* 달빛 반사 */
   ctx.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < 26; i++) {
-    const p = i / 26;
-    const y = hy + Math.pow(p, 1.4) * (H - hy) * 0.92 + 6;
-    const wv = mr * (1.7 - p * 0.9) * (0.35 + 0.65 * Math.abs(Math.sin(t * 1.1 + i * 0.9)));
-    const x = mx + Math.sin(t * 0.7 + i * 1.4) * mr * 0.45;
-    ctx.fillStyle = 'rgba(200,224,255,' + (0.20 * (1 - p)).toFixed(3) + ')';
+  for (let i = 0; i < 22; i++) {
+    const p = i / 22;
+    const y = hy + Math.pow(p, 1.35) * (H - hy) * 0.95;
+    const wob = Math.sin(t * 1.05 + i * 1.7) * mr * 0.5;
+    const wv = Math.max(10, mr * (1.5 - p * 0.8) * (0.4 + 0.6 * Math.abs(Math.sin(t * 0.9 + i))));
+    const rg2 = ctx.createRadialGradient(mx + wob, y, 0, mx + wob, y, wv);
+    rg2.addColorStop(0, 'rgba(214,234,255,' + (0.24 * (1 - p)).toFixed(3) + ')');
+    rg2.addColorStop(1, 'rgba(120,170,240,0)');
+    ctx.fillStyle = rg2;
     ctx.beginPath();
-    ctx.ellipse(x, y, Math.max(6, wv), 1.1 + p * 2.4, 0, 0, 6.2832);
+    ctx.ellipse(mx + wob, y, wv, 1.6 + p * 3.2, 0, 0, 6.2832);
     ctx.fill();
   }
+  /* 수평선 빛 */
+  const hz = ctx.createLinearGradient(0, hy - H * 0.05, 0, hy + H * 0.05);
+  hz.addColorStop(0, 'rgba(120,170,230,0)');
+  hz.addColorStop(0.5, 'rgba(130,180,240,0.16)');
+  hz.addColorStop(1, 'rgba(120,170,230,0)');
+  ctx.fillStyle = hz;
+  ctx.fillRect(0, hy - H * 0.05, W, H * 0.10);
+
   /* 물빛 반딧불 */
   MUNG.fireflies.forEach(f => {
     const xx = f.x + Math.sin(t * f.sp + f.p) * 22;
@@ -3882,14 +3912,14 @@ async function copyText(text, msg) {
 
 /* ---------- 탭 ---------- */
 function switchTab(name, user) {
-  $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  $$('#tabsMain .tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
   ['today', 'saju', 'year', 'love', 'tarot'].forEach(k => {
     const p = $('#panel-' + k);
     if (p) p.hidden = k !== name;
   });
-  const tabs = $('.tabs');
+  const tabs = $('#tabsMain');
   if (tabs) {
-    const active = $('.tab[aria-selected="true"]');
+    const active = $('#tabsMain .tab[aria-selected="true"]');
     if (user) {
       const head = $('.result-head');
       let docTop = 0;
@@ -4123,7 +4153,7 @@ document.addEventListener('DOMContentLoaded', () => {
   fillDays($('#fDay'), 1990, 6, 'solar', false, 7);
   if (typeof initTools === 'function') initTools();
 
-  $$('.tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab, true)));
+  $$('#tabsMain .tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab, true)));
   $('#btnCopy').addEventListener('click', () => copyText(shareText(CH, TODAY), '사주 결과를 복사했어요'));
   $('#btnShare').addEventListener('click', doShare);
   $('#btnReset').addEventListener('click', () => {
