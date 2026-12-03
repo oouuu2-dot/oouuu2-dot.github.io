@@ -3141,7 +3141,7 @@ async function shareBujeok() {
    ------------------------------------------------------------ */
 const MUNG = {
   mode: 'fire', on: false, raf: 0, last: 0, w: 0, h: 0,
-  stars: [], sparks: [], embers: [], acc: 0, fireflies: [],
+  stars: [], sparks: [], embers: [], acc: 0, fireflies: [], glints: [],
   sound: false, ac: null, master: null, nodes: [], crackles: 0,
   noiseBuf: null, whiteBuf: null, crackleTimer: 0,
   timerEnd: 0, timerTick: 0
@@ -3175,6 +3175,15 @@ function sizeMung() {
       MUNG.fireflies.push({
         x: Math.random() * w, y: h * 0.55 + Math.random() * h * 0.32,
         r: Math.random() * 1.6 + 0.7, p: Math.random() * 6.28, sp: Math.random() * 0.6 + 0.3
+      });
+    }
+    MUNG.glints = [];
+    for (let i = 0; i < 130; i++) {
+      const dep = Math.pow(Math.random(), 1.25);
+      MUNG.glints.push({
+        x: Math.random() * w, dep: dep,
+        len: 6 + Math.random() * 26 * (0.4 + dep), sp: 4 + Math.random() * 12,
+        ph: Math.random() * 6.28, th: 0.8 + dep * 1.6
       });
     }
   }
@@ -3498,14 +3507,14 @@ function drawWater(dt, t) {
   ctx.fillRect(0, hy, W, H - hy);
 
   /* 물결 */
-  const rows = 28;
+  const rows = 20;
   for (let i = 0; i < rows; i++) {
     const p = i / (rows - 1);
     const y = hy + Math.pow(p, 1.5) * (H - hy);
-    const amp = 1.4 + p * 9;
-    const freq = 0.008 + p * 0.020 + (i % 3) * 0.0035;
-    ctx.strokeStyle = 'rgba(140,180,235,' + (0.03 + (1 - p) * 0.075).toFixed(3) + ')';
-    ctx.lineWidth = 0.7 + p * 1.7;
+    const amp = 0.6 + p * 3.2;
+    const freq = 0.008 + p * 0.018 + (i % 3) * 0.0025;
+    ctx.strokeStyle = 'rgba(140,180,235,' + (0.05 + (1 - p) * 0.07).toFixed(3) + ')';
+    ctx.lineWidth = 0.7 + p * 1.6;
     ctx.beginPath();
     for (let x = 0; x <= W + 12; x += 8) {
       const yy = y + Math.sin(x * freq + t * (0.55 + p * 1.1) + i * 1.7) * amp * (0.5 + 0.5 * Math.sin(t * 0.45 + i * 0.8));
@@ -3513,6 +3522,19 @@ function drawWater(dt, t) {
     }
     ctx.stroke();
   }
+
+  /* 잔물결 반짝임 */
+  if (MUNG.glints) MUNG.glints.forEach(g => {
+    const y = hy + g.dep * (H - hy);
+    const x = ((g.x + t * g.sp) % (W + 80)) - 40;
+    const a = (0.05 + 0.13 * Math.abs(Math.sin(t * 0.8 + g.ph))) * (1 - g.dep * 0.45);
+    ctx.strokeStyle = 'rgba(168,205,255,' + a.toFixed(3) + ')';
+    ctx.lineWidth = g.th;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + g.len, y);
+    ctx.stroke();
+  });
 
   /* 수면 위 안개 */
   const mist = ctx.createLinearGradient(0, hy - H * 0.02, 0, hy + H * 0.10);
