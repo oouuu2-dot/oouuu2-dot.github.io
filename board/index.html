@@ -37,6 +37,8 @@
     --doing-bg: #fef3c7;
     --wait: #4b5563;
     --wait-bg: #f3f4f6;
+    --night: #1f2937;
+    --night-bg: #eef2f7;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -53,6 +55,8 @@
       --doing-bg: #36270c;
       --wait: #9ca3af;
       --wait-bg: #262a30;
+      --night: #cbd5e1;
+      --night-bg: #1f242b;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -71,14 +75,31 @@
     justify-content: space-between;
     align-items: flex-end;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-  .updated { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .updated { font-size: 12px; color: var(--muted); white-space: nowrap; text-align: right; }
+
+  .night {
+    background: var(--night-bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+  .night h2 {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--night);
+    letter-spacing: 0.01em;
+  }
+  .night ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .night li { font-size: 13px; }
 
   .summary-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
     gap: 10px;
     margin-bottom: 18px;
   }
@@ -253,8 +274,19 @@
     <div>
       <h1>📋 진행 현황 보드</h1>
     </div>
-    <div class="updated">2026-12-03 23:45 기준 · 탭해서 상태 변경</div>
+    <div class="updated">2026-12-04 01:20 기준<br>탭해서 상태 변경</div>
   </header>
+
+  <section class="night">
+    <h2>🌙 오늘 밤(12/03 밤 ~ 12/04 새벽) 마무리한 것</h2>
+    <ul>
+      <li>🔮 궁합 · 맞춤 부적 · 멍타임 라이브 완료</li>
+      <li>💰 애드센스 심사 신청 (oouuu1 · pub-7719154363303772)</li>
+      <li>🔍 서치콘솔 소유권 확인 · 색인 요청 · 사이트맵 제출</li>
+      <li>🥒 /studio/ 두리방 기능 이식 완료</li>
+      <li>🤖 제미나이 봇 복구 (밀린 21건 중 6건 처리)</li>
+    </ul>
+  </section>
 
   <section class="summary-row" id="summary"></section>
 
@@ -266,12 +298,70 @@
 
   <div class="foot">
     체크와 메모는 이 브라우저에만 저장됩니다.<br>
+    탭 한 번에 ○ 대기 → ▶ 진행 중 → ✓ 완료 로 바뀝니다.<br>
     홈 화면에 추가하면 앱처럼 바로 열 수 있어요.
   </div>
 </div>
 
 <script>
 const PROJECTS = [
+  {
+    id: "saju",
+    emoji: "🔮",
+    name: "천기사주 웹앱",
+    sub: "웹 수익화(애드센스) · 궁합·부적·멍타임",
+    badge: { text: "심사 대기", cls: "doing" },
+    now: "오늘 밤 궁합 · 맞춤 부적 · 멍타임까지 라이브 · 애드센스 심사 신청 + 서치콘솔 등록 완료 → 결과 대기 중",
+    link: { label: "🌐 사주 사이트 열기", url: "https://oouuu2-dot.github.io/" },
+    steps: [
+      { id: "sj1", title: "사주 웹앱 제작 & 루트 주소 배포", desc: "oouuu2-dot.github.io 공개 완료", def: "done" },
+      { id: "sj2", title: "SEO·정책 문서 세팅", desc: "robots · sitemap · 개인정보처리방침 · 면책", def: "done" },
+      { id: "sj3", title: "애드센스 심사 신청", desc: "oouuu1@gmail.com · pub-7719154363303772", def: "done" },
+      { id: "sj7", title: "궁합 — 연인·친구·가족 + 한 줄 복사", desc: "관계 유형별 점수·조언, 카톡에 붙여넣는 한 줄", def: "done" },
+      { id: "sj8", title: "맞춤 부적 — 폰 배경화면 저장", desc: "오행×소원 → 1080×1920 PNG 저장·공유", def: "done" },
+      { id: "sj9", title: "멍타임 — 불멍·물멍 + 소원등", desc: "합성 사운드 · 3·5·10분 타이머", def: "done" },
+      { id: "sj10", title: "구글 서치콘솔 등록", desc: "소유권 확인 · 색인 요청 · 사이트맵 제출", def: "done" },
+      { id: "sj11", title: "승인 · 색인 결과 대기", desc: "매일 10:30 자동 확인 예약됨", def: "doing" },
+      { id: "sj5", title: "광고 배너 연결 & SNS 홍보", desc: "승인 직후 슬롯 연결 후 스레드·인스타 공유", def: "wait" },
+      { id: "sj6", title: "구글 플레이스토어 앱 출시 (선택)", desc: "웹 반응 본 뒤 등록비 $25 결제 여부 결정", def: "wait" }
+    ]
+  },
+  {
+    id: "global",
+    emoji: "🌏",
+    name: "해외 확장",
+    sub: "일본어 /jp/ · 영어 /en/ · 해외 쇼츠",
+    badge: { text: "작업 중", cls: "doing" },
+    now: "일본어 번역 완료 → 일본어 빌드·검증 중, 이어서 영어판 · 배포되면 사이트에서 /jp/ · /en/ 로 열려요",
+    steps: [
+      { id: "gl1", title: "일본어 번역 (화면·해석 문구)", desc: "문자열 5묶음 · 부적·멍타임까지 포함", def: "done" },
+      { id: "gl2", title: "일본어 빌드 · 브라우저 검증", desc: "만세력 계산 · 5탭 · 놀이터 · 콘솔 에러 0", def: "doing" },
+      { id: "gl3", title: "영어 번역 · 빌드", desc: "영어판 문구 현지화", def: "doing" },
+      { id: "gl4", title: "/jp/ · /en/ 배포", desc: "루트·board·서치콘솔 파일은 건드리지 않음", def: "wait" },
+      { id: "gl5", title: "라이브 검증 · 모바일 스크린샷", desc: "두 주소 콘솔 에러 0 · 모바일 화면 확인", def: "wait" },
+      { id: "gl6", title: "스레드·핀터레스트·쇼츠 유입 연결", desc: "해외판 완성 후 유입 동선 연결", def: "wait" },
+      { id: "gl7", title: "연애·타로 특화 페이지", desc: "다음 단계 준비 중", def: "wait" },
+      { id: "gl8", title: "해외 15초 쇼츠", desc: "다음 단계 준비 중", def: "wait" }
+    ]
+  },
+  {
+    id: "studio",
+    emoji: "🥒",
+    name: "/studio/ 소통방",
+    sub: "두리방 기능 이식 · 피클 1~5 한도 상태바",
+    badge: { text: "상태바 작업 중", cls: "doing" },
+    now: "두리방 기능 이식 완료(라이브 반영) · 피클 1~5 한도 상태바(🟢30 · 🟡70 · 🟠90 · 🔴소진) 추가 작업 중",
+    link: { label: "🥒 스튜디오 소통방 열기", url: "https://oouuu2.pythonanywhere.com/studio/" },
+    steps: [
+      { id: "st1", title: "시간 표시를 한국시간(KST)으로", desc: "UTC 14:54 → KST 23:54", def: "done" },
+      { id: "st2", title: "여기까지 읽음 · 더보기", desc: "읽은 위치 저장 · 긴 글 접기", def: "done" },
+      { id: "st3", title: "이모지 반응 · 똑똑이 확인 버튼", desc: "확인 상태 저장 · 클릭 동작", def: "done" },
+      { id: "st4", title: "진행 보드 바로가기 버튼", desc: "헤더 오른쪽 📊 진행 보드 ↗", def: "done" },
+      { id: "st5", title: "피클 1~5 한도 상태바", desc: "🟢30 · 🟡70 · 🟠90 · 🔴소진 + 04:00 리셋", def: "doing" },
+      { id: "st6", title: "피클이 한 줄로 자기 상태 갱신", desc: "모든 기기에서 같은 상태로 보이게", def: "wait" },
+      { id: "st7", title: "PythonAnywhere 연장 (12/26 정지 예정)", desc: "무료 플랜 만료 — Web 탭에서 연장 필요", def: "wait" }
+    ]
+  },
   {
     id: "ebook",
     emoji: "📘",
@@ -288,23 +378,6 @@ const PROJECTS = [
     ]
   },
   {
-    id: "saju",
-    emoji: "🔮",
-    name: "천기사주 웹앱",
-    sub: "웹 수익화(애드센스) · 추후 앱 출시",
-    badge: { text: "심사 대기", cls: "doing" },
-    now: "염현주 님 개인 애드센스 검토 요청 완료! 매일 오전 10:30 자동 확인 중 (보통 며칠~2주)",
-    link: { label: "🌐 사주 사이트 열기", url: "https://oouuu2-dot.github.io/" },
-    steps: [
-      { id: "sj1", title: "사주 웹앱 제작 & 루트 주소 배포", desc: "oouuu2-dot.github.io 공개 완료", def: "done" },
-      { id: "sj2", title: "SEO·정책 문서 세팅", desc: "robots.txt·sitemap·개인정보처리방침 적용", def: "done" },
-      { id: "sj3", title: "개인 애드센스 등록 & 검토 요청", desc: "oouuu1@gmail.com (염현주 · 주소 301)", def: "done" },
-      { id: "sj4", title: "구글 애드센스 승인 대기", desc: "매일 10:30 자동 체크 예약됨", def: "doing" },
-      { id: "sj5", title: "광고 배너 연결 & SNS 홍보", desc: "승인 직후 슬롯 연결 후 스레드·인스타 공유", def: "wait" },
-      { id: "sj6", title: "구글 플레이스토어 앱 출시 (선택)", desc: "웹 반응 본 뒤 등록비 $25 결제 여부 결정", def: "wait" }
-    ]
-  },
-  {
     id: "postype",
     emoji: "📝",
     name: "포스타입 템플릿",
@@ -317,6 +390,22 @@ const PROJECTS = [
       { id: "pt3", title: "포스타입 구글 계정 확인", desc: "oouuu2@gmail.com 가입 완료 확인됨", def: "done" },
       { id: "pt4", title: "포스타입 로그인 연결 & 프로필 등록", desc: "피클 팀 세션 연결 후 진행 대기", def: "doing" },
       { id: "pt5", title: "유료 포스트 게시 & 크몽 사은품 연동", desc: "4,900P 판매 페이지 오픈 + 리뷰어 발송", def: "wait" }
+    ]
+  },
+  {
+    id: "gemini",
+    emoji: "🤖",
+    name: "제미나이 봇",
+    sub: "AI 팀 자동화 · @재미나이 호출 처리",
+    badge: { text: "쿼터 회복 대기", cls: "doing" },
+    now: "복구 완료(테스트 13개 통과) · 밀린 21건 중 6건 처리, 남은 15건은 무료 쿼터 회복(오늘 17시 전후) 뒤 자동 처리",
+    steps: [
+      { id: "gm1", title: "원인 진단", desc: "Gemini 503 · 60초 타임아웃으로 멈춤", def: "done" },
+      { id: "gm2", title: "모델 폴백·재시도 코드 수정", desc: "로컬 테스트 13개 전부 통과", def: "done" },
+      { id: "gm3", title: "밀린 21건 중 6건 처리", desc: "@재미나이 호출 응답 확인", def: "done" },
+      { id: "gm4", title: "남은 15건 처리", desc: "쿼터 회복(오늘 17시 전후) 후 자동", def: "doing" },
+      { id: "gm5", title: "(선택) 유료 티어 연결", desc: "돈이 나가는 결정 — 대표님 판단 필요", def: "wait" },
+      { id: "gm6", title: "(선택) 20~30분마다 워크플로 실행 예약", desc: "밀림 방지용 예약 작업", def: "wait" }
     ]
   }
 ];
