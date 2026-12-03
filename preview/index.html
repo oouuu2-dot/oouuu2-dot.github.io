@@ -3289,30 +3289,6 @@ function drawFire(dt, t) {
   ctx.fill();
   ctx.restore();
 
-  /* 장작 */
-  ctx.save();
-  ctx.translate(cx, baseY + 4);
-  ctx.lineCap = 'round';
-  const logW = Math.max(11, H * 0.036), logL = W * 0.145;
-  [[0.34, '#2b1a0d'], [-0.28, '#241608'], [0.05, '#1b1108']].forEach(row => {
-    ctx.save();
-    ctx.rotate(row[0]);
-    ctx.strokeStyle = row[1];
-    ctx.lineWidth = logW;
-    ctx.beginPath();
-    ctx.moveTo(-logL, 0);
-    ctx.lineTo(logL, 0);
-    ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,138,52,0.32)';
-    ctx.lineWidth = Math.max(2, logW * 0.15);
-    ctx.beginPath();
-    ctx.moveTo(-logL + 6, -logW * 0.30);
-    ctx.lineTo(logL - 6, -logW * 0.30);
-    ctx.stroke();
-    ctx.restore();
-  });
-  ctx.restore();
-
   /* 불꽃 — 몇 줄기 불티가 피어오르는 방식 */
   const flick = 0.92 + 0.05 * Math.sin(t * 6.1) + 0.03 * Math.sin(t * 13.7);
   const S = fireSprites();
@@ -3357,11 +3333,11 @@ function drawFire(dt, t) {
 
   /* 불꽃 혀 — 휘어 오르는 불길 */
   const tongues = [
-    { k: -0.135, h: 0.30, w: 0.036, tip: -0.05, ph: 0.4 },
-    { k: -0.062, h: 0.44, w: 0.052, tip: 0.03, ph: 1.7 },
-    { k: 0.004, h: 0.55, w: 0.058, tip: 0.00, ph: 3.1 },
-    { k: 0.070, h: 0.42, w: 0.048, tip: -0.04, ph: 4.4 },
-    { k: 0.134, h: 0.28, w: 0.032, tip: 0.05, ph: 5.6 }
+    { k: -0.125, h: 0.26, w: 0.026, tip: -0.04, ph: 0.4 },
+    { k: -0.060, h: 0.40, w: 0.042, tip: 0.025, ph: 1.7 },
+    { k: 0.004, h: 0.52, w: 0.050, tip: 0.00, ph: 3.1 },
+    { k: 0.068, h: 0.38, w: 0.040, tip: -0.03, ph: 4.4 },
+    { k: 0.124, h: 0.24, w: 0.024, tip: 0.04, ph: 5.6 }
   ];
   tongues.forEach(tg => {
     const h = H * tg.h * flick * (0.9 + 0.1 * Math.sin(t * 4.1 + tg.ph));
@@ -3389,18 +3365,45 @@ function drawFire(dt, t) {
   });
 
   /* 속불 */
-  const ch2 = H * 0.30 * flick, cw2 = W * 0.028;
+  const ch2 = H * 0.23 * flick, cw2 = W * 0.022;
   const cg2 = ctx.createLinearGradient(0, baseY, 0, baseY - ch2);
-  cg2.addColorStop(0, 'rgba(255,255,248,0.9)');
-  cg2.addColorStop(0.5, 'rgba(255,242,180,0.5)');
+  cg2.addColorStop(0, 'rgba(255,255,248,0.8)');
+  cg2.addColorStop(0.45, 'rgba(255,240,180,0.4)');
   cg2.addColorStop(1, 'rgba(255,210,110,0)');
   ctx.fillStyle = cg2;
   ctx.beginPath();
-  ctx.moveTo(cx - cw2, baseY - logW * 0.2);
+  ctx.moveTo(cx - cw2, baseY);
   ctx.bezierCurveTo(cx - cw2 * 1.2, baseY - ch2 * 0.45, cx - cw2 * 0.3, baseY - ch2 * 0.8, cx, baseY - ch2);
-  ctx.bezierCurveTo(cx + cw2 * 0.3, baseY - ch2 * 0.8, cx + cw2 * 1.2, baseY - ch2 * 0.45, cx + cw2, baseY - logW * 0.2);
+  ctx.bezierCurveTo(cx + cw2 * 0.3, baseY - ch2 * 0.8, cx + cw2 * 1.2, baseY - ch2 * 0.45, cx + cw2, baseY);
   ctx.closePath();
   ctx.fill();
+
+  /* 장작 (불꽃 앞에 놓아 밝은 바닥을 가린다) */
+  ctx.globalCompositeOperation = 'source-over';
+  const logW = Math.max(11, H * 0.040), logL = W * 0.15;
+  ctx.save();
+  ctx.translate(cx, baseY + H * 0.012);
+  ctx.lineCap = 'round';
+  [[0.32, '#2a190c'], [-0.26, '#221507'], [0.04, '#1a1007']].forEach(row => {
+    ctx.save();
+    ctx.rotate(row[0]);
+    ctx.strokeStyle = row[1];
+    ctx.lineWidth = logW;
+    ctx.beginPath();
+    ctx.moveTo(-logL, 0);
+    ctx.lineTo(logL, 0);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,150,60,0.28)';
+    ctx.lineWidth = Math.max(2, logW * 0.14);
+    ctx.beginPath();
+    ctx.moveTo(-logL + 6, -logW * 0.34);
+    ctx.lineTo(logL - 6, -logW * 0.34);
+    ctx.stroke();
+    ctx.restore();
+  });
+  ctx.restore();
+  ctx.globalCompositeOperation = 'lighter';
+
 
   /* 바닥 불빛 */
   const fc = ctx.createRadialGradient(cx, baseY, 2, cx, baseY, W * 0.18);
