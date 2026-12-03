@@ -3378,6 +3378,15 @@ function drawFire(dt, t) {
   ctx.closePath();
   ctx.fill();
 
+  /* 바닥 불빛 */
+  const fc = ctx.createRadialGradient(cx, baseY, 2, cx, baseY, W * 0.16);
+  fc.addColorStop(0, 'rgba(255,206,126,0.26)');
+  fc.addColorStop(1, 'rgba(255,140,40,0)');
+  ctx.fillStyle = fc;
+  ctx.beginPath();
+  ctx.ellipse(cx, baseY, W * 0.16, H * 0.028, 0, 0, 6.2832);
+  ctx.fill();
+
   /* 장작 (불꽃 앞에 놓아 밝은 바닥을 가린다) */
   ctx.globalCompositeOperation = 'source-over';
   const logW = Math.max(11, H * 0.040), logL = W * 0.15;
@@ -3403,16 +3412,6 @@ function drawFire(dt, t) {
   });
   ctx.restore();
   ctx.globalCompositeOperation = 'lighter';
-
-
-  /* 바닥 불빛 */
-  const fc = ctx.createRadialGradient(cx, baseY, 2, cx, baseY, W * 0.18);
-  fc.addColorStop(0, 'rgba(255,206,126,0.30)');
-  fc.addColorStop(1, 'rgba(255,140,40,0)');
-  ctx.fillStyle = fc;
-  ctx.beginPath();
-  ctx.ellipse(cx, baseY, W * 0.18, H * 0.03, 0, 0, 6.2832);
-  ctx.fill();
 
   /* 불티 */
   updateSparks(dt, cx, baseY, W, H);
