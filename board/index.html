@@ -564,7 +564,7 @@ function el(html) {
 
 function cardHTML(c) {
   const st = cardStatus(c);
-  const label = c.status.cls === "block" && st === "block" ? c.status.label : (STATUS_LABEL[st] || c.status.label);
+  const label = st === c.status.cls ? c.status.label : (STATUS_LABEL[st] || c.status.label);
   const who = (c.who || []).map(w => `<span class="who" style="--who:${WHO_COLOR[w] || "#6b7280"}">${w}</span>`).join("");
   const bar = c.progress ? `<div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, c.progress)}%"></div></div>` : "";
   const link = c.link ? `<a class="link-pill" href="${c.link.url}" target="_blank" rel="noopener">${c.link.label} ↗</a>` : "";
