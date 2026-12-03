@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>진행 현황 보드</title>
 
-<!-- 모바일 웹앱 / 홈 화면 추가 -->
 <meta name="theme-color" content="#1f3d33">
 <meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,8 +17,6 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
-
-<!-- 검색 노출 방지(링크 아는 사람만) -->
 <meta name="robots" content="noindex, nofollow, noarchive">
 
 <style>
@@ -35,10 +32,10 @@
     --done-bg: #dcfce7;
     --doing: #b45309;
     --doing-bg: #fef3c7;
+    --block: #b91c1c;
+    --block-bg: #fee2e2;
     --wait: #4b5563;
     --wait-bg: #f3f4f6;
-    --night: #1f2937;
-    --night-bg: #eef2f7;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -53,179 +50,189 @@
       --done-bg: #143321;
       --doing: #fbbf24;
       --doing-bg: #36270c;
+      --block: #f87171;
+      --block-bg: #3a1717;
       --wait: #9ca3af;
       --wait-bg: #262a30;
-      --night: #cbd5e1;
-      --night-bg: #1f242b;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
   body {
-    margin: 0;
     background: var(--bg);
     color: var(--ink);
     font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     line-height: 1.5;
-    padding: calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+    padding: calc(14px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));
     -webkit-text-size-adjust: 100%;
   }
-  .wrap { max-width: 980px; margin: 0 auto; }
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-  .updated { font-size: 12px; color: var(--muted); white-space: nowrap; text-align: right; }
+  .wrap { max-width: 1020px; margin: 0 auto; }
 
-  .night {
-    background: var(--night-bg);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 12px 14px;
-    margin-bottom: 16px;
-  }
-  .night h2 {
-    margin: 0 0 8px;
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--night);
-    letter-spacing: 0.01em;
-  }
-  .night ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-  .night li { font-size: 13px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 12px; }
+  h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  .updated { font-size: 11.5px; color: var(--muted); text-align: right; line-height: 1.45; }
+  .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); margin-right: 4px; vertical-align: 1px; }
+  .live-dot.on { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.18); }
 
-  .summary-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-  .sum-card {
+  /* 오늘 마무리 */
+  .done-strip {
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 12px;
-    cursor: pointer;
-    transition: transform .12s ease, border-color .12s ease;
-  }
-  .sum-card:active { transform: scale(0.98); }
-  .sum-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-  .sum-emoji { font-size: 18px; }
-  .sum-pct { font-size: 13px; font-weight: 700; color: var(--accent); }
-  .sum-name { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
-  .bar-bg {
-    height: 6px;
-    border-radius: 999px;
-    background: var(--line);
-    overflow: hidden;
-  }
-  .bar-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: var(--accent);
-    transition: width .25s ease;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  @media (min-width: 760px) {
-    .grid { grid-template-columns: repeat(3, 1fr); align-items: start; }
-  }
-
-  .proj {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 16px;
-    scroll-margin-top: 14px;
-  }
-  .proj-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .proj-title { font-size: 17px; font-weight: 800; margin: 0; }
-  .proj-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .badge.doing { background: var(--doing-bg); color: var(--doing); }
-  .badge.done { background: var(--done-bg); color: var(--done); }
-  .badge.wait { background: var(--wait-bg); color: var(--wait); }
-
-  .now-box {
-    background: var(--accent-soft);
-    border-radius: 12px;
     padding: 10px 12px;
-    font-size: 13px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+  }
+  .done-strip summary { cursor: pointer; font-weight: 700; font-size: 12px; color: var(--muted); list-style: none; }
+  .done-strip summary::-webkit-details-marker { display: none; }
+  .done-strip summary::before { content: "🌙 "; }
+  .done-strip[open] summary { margin-bottom: 6px; }
+  .done-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+  .done-list li { font-size: 12.5px; color: var(--muted); }
+  .done-list li b { color: var(--ink); font-weight: 600; }
+
+  /* 경고 줄 */
+  .alert {
+    background: var(--block-bg);
+    color: var(--block);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
     margin-bottom: 12px;
   }
-  .now-box strong { display: block; font-size: 11px; color: var(--accent); margin-bottom: 2px; }
 
-  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .step {
+  /* 탭 */
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 5;
     display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 9px 10px;
-    border: 1px solid var(--line);
-    border-radius: 11px;
-    cursor: pointer;
-    user-select: none;
+    gap: 8px;
+    padding: 6px 0 10px;
+    background: linear-gradient(var(--bg) 78%, transparent);
   }
-  .step:active { background: var(--bg); }
-  .step-dot {
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
+  .tab {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 13px;
+    padding: 11px 8px;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
-    font-weight: 800;
-    flex-shrink: 0;
-    margin-top: 1px;
+    gap: 6px;
+    transition: transform .12s ease;
   }
-  .step[data-state="done"] .step-dot { background: var(--done-bg); color: var(--done); }
-  .step[data-state="doing"] .step-dot { background: var(--doing-bg); color: var(--doing); }
-  .step[data-state="wait"] .step-dot { background: var(--wait-bg); color: var(--wait); }
-  .step-title { font-size: 13.5px; font-weight: 600; }
-  .step[data-state="done"] .step-title { text-decoration: line-through; opacity: .68; }
-  .step-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .tab:active { transform: scale(.985); }
+  .tab .n {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--wait-bg);
+    color: var(--muted);
+  }
+  .tab[aria-selected="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .tab[aria-selected="true"] .n { background: rgba(255,255,255,.22); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .tab[aria-selected="true"] { color: #0b1a14; }
+    .tab[aria-selected="true"] .n { background: rgba(0,0,0,.18); color: #0b1a14; }
+  }
+
+  .tab-note { font-size: 12px; color: var(--muted); margin: 0 2px 10px; }
+
+  /* 카드 */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+  @media (min-width: 1040px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 13px 14px 12px;
+  }
+  .card.live { border-style: dashed; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .card-top { display: flex; align-items: flex-start; gap: 8px; }
+  .card-emoji { font-size: 19px; line-height: 1.2; }
+  .card-title { font-size: 15px; font-weight: 800; margin: 0; letter-spacing: -0.01em; flex: 1; }
+  .card-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; font-weight: 500; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 0; }
+  .who {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--who) 16%, transparent);
+    color: var(--who);
+    border: 1px solid color-mix(in srgb, var(--who) 34%, transparent);
+    white-space: nowrap;
+  }
+  .st {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .st.doing { background: var(--doing-bg); color: var(--doing); }
+  .st.wait { background: var(--wait-bg); color: var(--wait); }
+  .st.done { background: var(--done-bg); color: var(--done); }
+  .st.block { background: var(--block-bg); color: var(--block); }
+
+  .state { font-size: 13px; margin-top: 8px; }
+  .state small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 3px; }
+
+  .bar-bg { height: 5px; border-radius: 999px; background: var(--line); overflow: hidden; margin-top: 9px; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
 
   .link-pill {
     display: inline-block;
-    margin-top: 10px;
-    font-size: 12px;
-    font-weight: 600;
+    margin-top: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
     color: var(--accent);
     text-decoration: none;
-    padding: 6px 10px;
+    padding: 5px 9px;
     border-radius: 8px;
     border: 1px solid var(--line);
+    background: var(--bg);
   }
 
-  .memo-wrap { margin-top: 12px; }
+  .pick { display: flex; gap: 5px; margin-top: 10px; }
+  .pick button {
+    flex: 1;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 7px 4px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .pick button.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  .memo-wrap { margin-top: 14px; }
   .memo-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; display: block; }
   .memo {
     width: 100%;
-    min-height: 54px;
+    min-height: 52px;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: var(--bg);
+    background: var(--card);
     color: var(--ink);
     padding: 8px 10px;
     font: inherit;
@@ -233,276 +240,423 @@
     resize: vertical;
   }
 
-  .actions {
-    margin-top: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .btn {
-    flex: 1 1 180px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    text-decoration: none;
-    background: var(--accent);
-    color: #fff;
-    font-size: 15px;
+  .foot { margin-top: 18px; font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+  .foot .btn2 {
+    font: inherit;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 14px 14px;
-    border-radius: 12px;
-    text-align: center;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 5px 9px;
+    cursor: pointer;
   }
-  .btn.sec {
+  .keybox { display: none; gap: 6px; margin-top: 8px; }
+  .keybox.open { display: flex; }
+  .keybox input {
+    flex: 1;
+    font: inherit;
+    font-size: 13px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
     background: var(--card);
     color: var(--ink);
+  }
+  .keybox button {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+  details.howto { margin-top: 10px; }
+  details.howto summary { cursor: pointer; font-size: 11.5px; font-weight: 700; color: var(--accent); }
+  details.howto pre {
+    font-size: 11px;
+    background: var(--card);
     border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 9px;
+    overflow-x: auto;
+    line-height: 1.5;
   }
-  .foot {
-    margin-top: 14px;
-    font-size: 11.5px;
-    color: var(--muted);
-    text-align: center;
-    line-height: 1.7;
-  }
+  .empty { font-size: 13px; color: var(--muted); padding: 18px 4px; text-align: center; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div>
-      <h1>📋 진행 현황 보드</h1>
+    <div><h1>📋 진행 현황 보드</h1></div>
+    <div class="updated">
+      <span class="live-dot" id="liveDot"></span><span id="liveText">기준 2026-12-04 01:35</span><br>
+      담당 배지 = 지금 맡은 사람
     </div>
-    <div class="updated">2026-12-04 01:20 기준<br>탭해서 상태 변경</div>
   </header>
 
-  <section class="night">
-    <h2>🌙 오늘 밤(12/03 밤 ~ 12/04 새벽) 마무리한 것</h2>
-    <ul>
-      <li>🔮 궁합 · 맞춤 부적 · 멍타임 라이브 완료</li>
-      <li>💰 애드센스 심사 신청 (oouuu1 · pub-7719154363303772)</li>
-      <li>🔍 서치콘솔 소유권 확인 · 색인 요청 · 사이트맵 제출</li>
-      <li>🥒 /studio/ 두리방 기능 이식 완료</li>
-      <li>🤖 제미나이 봇 복구 (밀린 21건 중 6건 처리)</li>
-    </ul>
-  </section>
+  <details class="done-strip">
+    <summary>오늘 밤(12/03 밤 ~ 12/04 새벽) 마무리한 것 <b id="doneCount"></b></summary>
+    <ul class="done-list" id="doneList"></ul>
+  </details>
 
-  <section class="summary-row" id="summary"></section>
+  <div class="alert" id="alertLine" hidden></div>
 
-  <section class="grid" id="grid"></section>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-now" role="tab" aria-selected="true" data-tab="now">🔥 지금 바로 처리 <span class="n" id="n-now">0</span></button>
+    <button class="tab" id="tab-wait" role="tab" aria-selected="false" data-tab="wait">⏳ 장기·승인 대기 <span class="n" id="n-wait">0</span></button>
+  </div>
 
-  <div class="actions">
-    <a class="btn" href="https://oouuu2-dot.github.io/ai-team-room/work/">🗂️ 두리작업실 열기</a>
+  <p class="tab-note" id="tabNote"></p>
+
+  <section class="grid" id="grid-now" role="tabpanel"></section>
+  <section class="grid" id="grid-wait" role="tabpanel" hidden></section>
+
+  <div class="memo-wrap">
+    <label class="memo-label" for="memo-tab">내 메모 (이 탭)</label>
+    <textarea class="memo" id="memo-tab" placeholder="여기에 메모 남기면 저장돼요"></textarea>
   </div>
 
   <div class="foot">
-    체크와 메모는 이 브라우저에만 저장됩니다.<br>
-    탭 한 번에 ○ 대기 → ▶ 진행 중 → ✓ 완료 로 바뀝니다.<br>
-    홈 화면에 추가하면 앱처럼 바로 열 수 있어요.
+    탭 한 번에 🟡 진행 중 → ⏳ 대기 → ✅ 완료 로 바뀌고 이 화면에 저장돼요.<br>
+    피클들이 회의실 API로 적은 일은 <b>실시간 카드</b>(점선)로 위에 붙어요.
+    <div style="margin-top:8px">
+      <button class="btn2" id="keyBtn">🔑 실시간 연결</button>
+      <span id="keyState"></span>
+    </div>
+    <div class="keybox" id="keybox">
+      <input id="keyInput" type="password" placeholder="회의실 방 비밀번호" autocomplete="off">
+      <button id="keySave">연결</button>
+    </div>
+    <details class="howto">
+      <summary>피클이 보드에 한 줄로 적는 방법</summary>
+      <pre>POST https://ai-team-room.oouuu2.workers.dev/api/checklist
+{"group_name":"보드","title":"할 일","assignee":"피클1","detail":"지금 상태"}
+
+PATCH /api/checklist/{id}  {"status":"waiting"}
+→ waiting 이면 ⏳ 탭, todo 면 🔥 탭</pre>
+    </details>
   </div>
 </div>
 
 <script>
-const PROJECTS = [
-  {
-    id: "saju",
-    emoji: "🔮",
-    name: "천기사주 웹앱",
-    sub: "웹 수익화(애드센스) · 궁합·부적·멍타임",
-    badge: { text: "심사 대기", cls: "doing" },
-    now: "오늘 밤 궁합 · 맞춤 부적 · 멍타임까지 라이브 · 애드센스 심사 신청 + 서치콘솔 등록 완료 → 결과 대기 중",
-    link: { label: "🌐 사주 사이트 열기", url: "https://oouuu2-dot.github.io/" },
-    steps: [
-      { id: "sj1", title: "사주 웹앱 제작 & 루트 주소 배포", desc: "oouuu2-dot.github.io 공개 완료", def: "done" },
-      { id: "sj2", title: "SEO·정책 문서 세팅", desc: "robots · sitemap · 개인정보처리방침 · 면책", def: "done" },
-      { id: "sj3", title: "애드센스 심사 신청", desc: "oouuu1@gmail.com · pub-7719154363303772", def: "done" },
-      { id: "sj7", title: "궁합 — 연인·친구·가족 + 한 줄 복사", desc: "관계 유형별 점수·조언, 카톡에 붙여넣는 한 줄", def: "done" },
-      { id: "sj8", title: "맞춤 부적 — 폰 배경화면 저장", desc: "오행×소원 → 1080×1920 PNG 저장·공유", def: "done" },
-      { id: "sj9", title: "멍타임 — 불멍·물멍 + 소원등", desc: "합성 사운드 · 3·5·10분 타이머", def: "done" },
-      { id: "sj10", title: "구글 서치콘솔 등록", desc: "소유권 확인 · 색인 요청 · 사이트맵 제출", def: "done" },
-      { id: "sj11", title: "승인 · 색인 결과 대기", desc: "매일 10:30 자동 확인 예약됨", def: "doing" },
-      { id: "sj5", title: "광고 배너 연결 & SNS 홍보", desc: "승인 직후 슬롯 연결 후 스레드·인스타 공유", def: "wait" },
-      { id: "sj6", title: "구글 플레이스토어 앱 출시 (선택)", desc: "웹 반응 본 뒤 등록비 $25 결제 여부 결정", def: "wait" }
-    ]
-  },
-  {
-    id: "global",
-    emoji: "🌏",
-    name: "해외 확장",
-    sub: "일본어 /jp/ · 영어 /en/ · 해외 쇼츠",
-    badge: { text: "작업 중", cls: "doing" },
-    now: "일본어 번역 완료 → 일본어 빌드·검증 중, 이어서 영어판 · 배포되면 사이트에서 /jp/ · /en/ 로 열려요",
-    steps: [
-      { id: "gl1", title: "일본어 번역 (화면·해석 문구)", desc: "문자열 5묶음 · 부적·멍타임까지 포함", def: "done" },
-      { id: "gl2", title: "일본어 빌드 · 브라우저 검증", desc: "만세력 계산 · 5탭 · 놀이터 · 콘솔 에러 0", def: "doing" },
-      { id: "gl3", title: "영어 번역 · 빌드", desc: "영어판 문구 현지화", def: "doing" },
-      { id: "gl4", title: "/jp/ · /en/ 배포", desc: "루트·board·서치콘솔 파일은 건드리지 않음", def: "wait" },
-      { id: "gl5", title: "라이브 검증 · 모바일 스크린샷", desc: "두 주소 콘솔 에러 0 · 모바일 화면 확인", def: "wait" },
-      { id: "gl6", title: "스레드·핀터레스트·쇼츠 유입 연결", desc: "해외판 완성 후 유입 동선 연결", def: "wait" },
-      { id: "gl7", title: "연애·타로 특화 페이지", desc: "다음 단계 준비 중", def: "wait" },
-      { id: "gl8", title: "해외 15초 쇼츠", desc: "다음 단계 준비 중", def: "wait" }
-    ]
-  },
-  {
-    id: "studio",
-    emoji: "🥒",
-    name: "/studio/ 소통방",
-    sub: "두리방 기능 이식 · 피클 1~5 한도 상태바",
-    badge: { text: "상태바 작업 중", cls: "doing" },
-    now: "두리방 기능 이식 완료(라이브 반영) · 피클 1~5 한도 상태바(🟢30 · 🟡70 · 🟠90 · 🔴소진) 추가 작업 중",
-    link: { label: "🥒 스튜디오 소통방 열기", url: "https://oouuu2.pythonanywhere.com/studio/" },
-    steps: [
-      { id: "st1", title: "시간 표시를 한국시간(KST)으로", desc: "UTC 14:54 → KST 23:54", def: "done" },
-      { id: "st2", title: "여기까지 읽음 · 더보기", desc: "읽은 위치 저장 · 긴 글 접기", def: "done" },
-      { id: "st3", title: "이모지 반응 · 똑똑이 확인 버튼", desc: "확인 상태 저장 · 클릭 동작", def: "done" },
-      { id: "st4", title: "진행 보드 바로가기 버튼", desc: "헤더 오른쪽 📊 진행 보드 ↗", def: "done" },
-      { id: "st5", title: "피클 1~5 한도 상태바", desc: "🟢30 · 🟡70 · 🟠90 · 🔴소진 + 04:00 리셋", def: "doing" },
-      { id: "st6", title: "피클이 한 줄로 자기 상태 갱신", desc: "모든 기기에서 같은 상태로 보이게", def: "wait" },
-      { id: "st7", title: "PythonAnywhere 연장 (12/26 정지 예정)", desc: "무료 플랜 만료 — Web 탭에서 연장 필요", def: "wait" }
-    ]
-  },
-  {
-    id: "ebook",
-    emoji: "📘",
-    name: "크몽 전자책",
-    sub: "자체 PDF · 후기 사은품 · 제작대행",
-    badge: { text: "v2 수정 중", cls: "doing" },
-    now: "자체 PDF v2(AI 표기 제거·반말 톤·그래프) 완성 후 재신청 준비 중 · 사은품 1단계는 배포 완료",
-    steps: [
-      { id: "eb1", title: "자체 PDF v1 조판 & 빨간펜 6건 반영", desc: "25쪽 초안·타 판매자 비교 완료", def: "done" },
-      { id: "eb2", title: "후기 사은품 '스토어진단' 1단계 배포", desc: "검색광고 API(2단계)는 제외하기로 확정", def: "done" },
-      { id: "eb3", title: "자체 PDF v2 완성·검수", desc: "AI 표기 제거, 통계 그래프, 빈 표기 채우기", def: "doing" },
-      { id: "eb4", title: "크몽 심사 재제출", desc: "전자책 v2 업로드 및 승인 신청", def: "wait" },
-      { id: "eb5", title: "제작대행 상세페이지 마무리", desc: "상호명·가격 확정 및 클로드 이미지 피드백", def: "wait" }
-    ]
-  },
-  {
-    id: "postype",
-    emoji: "📝",
-    name: "포스타입 템플릿",
-    sub: "스마트스토어 템플릿 4,900P · 사은품 연계",
-    badge: { text: "로그인 대기", cls: "doing" },
-    now: "판매 원고·이미지·배포 zip 제작 완료 · 구글 계정(oouuu2) 로그인 연결 후 업로드 대기",
-    steps: [
-      { id: "pt1", title: "판매 상품·유료 구조 확정", desc: "스마트스토어 키워드·마진 템플릿 (4,900P)", def: "done" },
-      { id: "pt2", title: "판매 원고·미리보기 6장·zip 제작", desc: "Drive 사은품 링크까지 준비 완료", def: "done" },
-      { id: "pt3", title: "포스타입 구글 계정 확인", desc: "oouuu2@gmail.com 가입 완료 확인됨", def: "done" },
-      { id: "pt4", title: "포스타입 로그인 연결 & 프로필 등록", desc: "피클 팀 세션 연결 후 진행 대기", def: "doing" },
-      { id: "pt5", title: "유료 포스트 게시 & 크몽 사은품 연동", desc: "4,900P 판매 페이지 오픈 + 리뷰어 발송", def: "wait" }
-    ]
-  },
-  {
-    id: "gemini",
-    emoji: "🤖",
-    name: "제미나이 봇",
-    sub: "AI 팀 자동화 · @재미나이 호출 처리",
-    badge: { text: "쿼터 회복 대기", cls: "doing" },
-    now: "복구 완료(테스트 13개 통과) · 밀린 21건 중 6건 처리, 남은 15건은 무료 쿼터 회복(오늘 17시 전후) 뒤 자동 처리",
-    steps: [
-      { id: "gm1", title: "원인 진단", desc: "Gemini 503 · 60초 타임아웃으로 멈춤", def: "done" },
-      { id: "gm2", title: "모델 폴백·재시도 코드 수정", desc: "로컬 테스트 13개 전부 통과", def: "done" },
-      { id: "gm3", title: "밀린 21건 중 6건 처리", desc: "@재미나이 호출 응답 확인", def: "done" },
-      { id: "gm4", title: "남은 15건 처리", desc: "쿼터 회복(오늘 17시 전후) 후 자동", def: "doing" },
-      { id: "gm5", title: "(선택) 유료 티어 연결", desc: "돈이 나가는 결정 — 대표님 판단 필요", def: "wait" },
-      { id: "gm6", title: "(선택) 20~30분마다 워크플로 실행 예약", desc: "밀림 방지용 예약 작업", def: "wait" }
-    ]
-  }
+/* ---------------- 데이터 ---------------- */
+const UPDATED = "2026-12-04 01:35";
+
+const DONE_TODAY = [
+  "<b>🔮 궁합 · 맞춤 부적 · 멍타임</b> 라이브 반영",
+  "<b>🌏 해외판 /jp/ · /en/</b> 배포 (01:21 · 01:24)",
+  "<b>💰 애드센스 심사 신청</b> + 서치콘솔 소유권·색인·사이트맵",
+  "<b>🥒 /studio/</b> 두리방 기능 이식 (KST·여기까지 읽음·반응·확인)",
+  "<b>🛍️ 스마트스토어 4건</b> 상품명 변경 (피클5)",
+  "<b>🤖 제미나이 봇</b> 복구 — 모델 폴백·재시도"
 ];
 
-const ORDER = ["wait", "doing", "done"];
-const ICON = { wait: "○", doing: "▶", done: "✓" };
+const ALERT = "⚠️ 피클1 한도 소진 · 피클2 응답 없음 → 뮤즈가 피클3·피클5로 넘기는 중이에요.";
 
-function getStepState(step) {
+const CARDS = {
+  now: [
+    {
+      id: "glove", emoji: "🧤", title: "장갑 상품명·네이버 순위 확인",
+      sub: "스마트스토어 13794667728",
+      who: ["피클4"], status: { label: "진행 중", cls: "doing" },
+      state: "상품명 수정한 뒤 네이버 쇼핑 순위 확인하는 중이에요. 결과 나오면 채팅으로 바로 보고해요."
+    },
+    {
+      id: "kakao", emoji: "🎁", title: "카톡 선물하기 체험단",
+      sub: "PC 웹은 막혀서 모바일 모드로",
+      who: ["피클5"], status: { label: "확인 중", cls: "doing" },
+      state: "휴대폰 모드로 신청 화면까지는 열려요. 신청 버튼에서 카톡 로그인이 걸리면 카톡 앱 → 더보기 → 선물하기 → 체험단에서 직접 눌러야 해요.",
+      link: { label: "🎁 카톡 체험단 페이지", url: "https://gift.kakao.com/page/33325" }
+    },
+    {
+      id: "studio-limit", emoji: "🥒", title: "/studio/ 한도 상태바",
+      sub: "피클1~5 남은 한도 · 04:00 리셋",
+      who: ["피클4"], status: { label: "검증 중", cls: "doing" },
+      state: "🟢 ~30% · 🟡 ~70% · 🟠 ~90% · 🔴 소진 칩이 화면에 붙었어요. 칩 눌러 바꾸기, 새로고침 후 유지, 04:00 자동 리셋을 확인하는 중이에요.",
+      link: { label: "🥒 스튜디오 열기", url: "https://oouuu2.pythonanywhere.com/studio/" }
+    },
+    {
+      id: "board", emoji: "📋", title: "진행 보드 2탭 개편",
+      sub: "바로처리 / 승인대기 + 담당 배지",
+      who: ["피클4"], status: { label: "진행 중", cls: "doing" },
+      state: "지금 이 화면이에요. 2탭 + 담당 배지 + 최신 상태 반영 완료. 두두리작업실·버퍼스튜디오에 같이 넣는 건 코덱스가 맡았어요.",
+      link: { label: "📋 보드 주소", url: "https://oouuu2-dot.github.io/board/" }
+    },
+    {
+      id: "excel", emoji: "📊", title: "스튜디오 '엑셀 분석' 탭",
+      sub: "엑셀 올리면 재미나이가 분석",
+      who: ["코덱스"], status: { label: "시작", cls: "doing" },
+      state: "코덱스가 제작 착수했어요. 엑셀 올리고 버튼 누르면 분석 AI가 돌고, 완성 엑셀로 내려받는 구조예요."
+    },
+    {
+      id: "campaign", emoji: "📦", title: "체험단 신청 몰아치기",
+      sub: "리뷰플레이스 24건 + 보드 2건",
+      who: ["피클3"], status: { label: "진행 중", cls: "doing" },
+      state: "피클2가 답이 없어서 피클3이 받았어요. 리뷰플레이스 체험단 24건 신청 + 체험단 보드 2건 확인 중이에요."
+    },
+    {
+      id: "pickle2", emoji: "🗂️", title: "피클2 밀린 4건",
+      sub: "택배의여왕·숙소 체험단·유닉 릴스·네이버 로그인",
+      who: ["피클2"], status: { label: "응답 없음", cls: "block" },
+      state: "재촉 3번에도 답이 없어요. 택배의여왕 2건 썸네일, 숙소 체험단 더 찾기, 유닉 릴스 8편 예약, 네이버 로그인 방법이 멈춰 있어요.",
+      link: { label: "💬 두리회의실 열기", url: "https://ai-team-room.oouuu2.workers.dev/" }
+    },
+    {
+      id: "jpthreads", emoji: "🧵", title: "일본어 스레드 계정 만들기",
+      sub: "해외판(/jp/) 홍보용",
+      who: ["피클2"], status: { label: "대기", cls: "wait" },
+      state: "일본어 사이트(/jp/)는 열렸는데 홍보할 일본어 스레드 계정이 아직 없어요. 계정 만들고 첫 글 올리는 단계가 남았어요.",
+      link: { label: "🌏 일본어 사이트", url: "https://oouuu2-dot.github.io/jp/" }
+    }
+  ],
+  wait: [
+    {
+      id: "adsense", emoji: "🔮", title: "천기사주 애드센스 심사",
+      sub: "심사 + 서치콘솔 색인·사이트맵",
+      who: ["피클4"], status: { label: "심사 대기", cls: "wait" },
+      state: "심사 신청과 서치콘솔 색인·사이트맵 제출을 마쳤어요. 구글 답이 올 때까지 기다리고, 매일 10:30에 자동으로 확인해요.",
+      link: { label: "💰 애드센스 상태 보기", url: "https://adsense.google.com/adsense/u/1/pub-7719154363303772/sites" }
+    },
+    {
+      id: "kmong", emoji: "📘", title: "크몽 전자책 재제출",
+      sub: "최종 PDF v5 (A4 59쪽) 완성",
+      who: ["피클5", "클로드"], status: { label: "재제출 대기", cls: "wait" },
+      state: "최종 PDF까지 다 나왔어요. 크몽에 올리고 심사를 다시 받는 단계만 남았는데, 똑똑이님 계정에서 올려야 해요.",
+      link: { label: "📄 최종 PDF 열기", url: "https://drive.google.com/file/d/1-lcu8TecYh2UjWclllpwxjj63mQC0Fiu/view" }
+    },
+    {
+      id: "postype", emoji: "📝", title: "포스타입 유료 템플릿",
+      sub: "4,900P · 매일 1건 노출 글",
+      who: ["피클5"], status: { label: "로그인 대기", cls: "wait" },
+      state: "oouuu2@gmail.com 으로 로그인 연결을 접수했어요. 연결되면 유료 글 올리고, 매일 1건씩 템플릿 링크 글을 올리는 단계로 넘어가요."
+    },
+    {
+      id: "gemini", emoji: "🤖", title: "제미나이 봇",
+      sub: "무료 쿼터 회복 기다리는 중",
+      who: ["코덱스"], status: { label: "쿼터 대기", cls: "wait" },
+      state: "쿼터가 차면 다른 무료 모델로 넘어가게 고치고 배포했어요. 밀린 호출은 쿼터가 돌아오면 자동으로 다시 돌아요."
+    },
+    {
+      id: "pythonanywhere", emoji: "🥒", title: "PythonAnywhere 연장",
+      sub: "12/26 정지 예정",
+      who: ["똑똑이"], status: { label: "결정 필요", cls: "block" },
+      state: "무료 플랜이라 12/26에 멈춰요. Web 탭에서 'Run until 3 months from today'를 눌러 연장해야 /studio/가 계속 열려요."
+    },
+    {
+      id: "global", emoji: "🌏", title: "해외판 다음 단계",
+      sub: "/jp/ · /en/ 배포 끝 → 유입 붙이기",
+      who: ["피클4"], status: { label: "다음 단계", cls: "wait" },
+      state: "일본어·영어 사이트는 열렸어요. 스레드·핀터레스트·쇼츠로 사람 데려오는 동선을 붙이는 단계가 남았어요.",
+      link: { label: "🇺🇸 영어 사이트", url: "https://oouuu2-dot.github.io/en/" }
+    }
+  ]
+};
+
+const WHO_COLOR = {
+  "피클1": "#e04a7a",
+  "피클2": "#2f7fd0",
+  "피클3": "#c37a12",
+  "피클4": "#6b4fd8",
+  "피클5": "#128a58",
+  "뮤즈": "#a58500",
+  "클로드": "#c05a2e",
+  "코덱스": "#3a52c0",
+  "제미나이": "#0f8c8c",
+  "똑똑이": "#3f3f46"
+};
+
+const ORDER = ["doing", "wait", "done"];
+const STATUS_LABEL = { doing: "진행 중", wait: "대기", done: "완료" };
+
+/* ---------------- 저장 ---------------- */
+function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function ss(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+
+function cardStatus(card) {
+  const saved = ls("card_" + card.id);
+  return ORDER.includes(saved) ? saved : card.status.cls === "block" ? "block" : card.status.cls;
+}
+
+/* ---------------- 실시간 (회의실 API) ---------------- */
+let liveItems = [];
+let liveOn = false;
+
+function mapLive(it) {
+  const st = (it.status || "todo").toLowerCase();
+  const tab = st === "waiting" ? "wait" : "now";
+  if (st === "done" || st === "approved" || st === "rejected") return null;
+  const who = [it.assignee || "미정"];
+  return {
+    id: "live-" + it.id,
+    live: true,
+    tab,
+    emoji: "🔴",
+    title: it.title,
+    sub: it.group_name && it.group_name !== "보드" ? it.group_name : "실시간 · 회의실에서 적음",
+    who,
+    status: { label: st === "waiting" ? "대기" : "진행 중", cls: st === "waiting" ? "wait" : "doing" },
+    state: it.detail || "",
+    progress: Number(it.progress) || 0,
+    link: it.link ? { label: "🔗 열기", url: it.link } : null
+  };
+}
+
+async function fetchLive() {
+  // 1) 미니앱 백엔드 (앱 안에서 열면 여기로 · 공개 보드에는 없음)
+  const hasBackend = !/(^|\.)github\.io$/.test(location.hostname);
+  if (hasBackend) {
+    try {
+      const r = await fetch("api/board", { cache: "no-store" });
+      if (r.ok) {
+        const d = await r.json();
+        if (d && d.ok) { applyLive(d.items || [], d.updated_kst || ""); return; }
+      }
+    } catch (e) {}
+  }
+  // 2) 공개 보드: 저장된 방 비밀번호가 있을 때만 회의실 API 직접
+  const key = ls("boardKey");
+  if (!key) { setLive(false); return; }
   try {
-    const v = localStorage.getItem("step_" + step.id);
-    return ORDER.includes(v) ? v : step.def;
+    const r = await fetch("https://ai-team-room.oouuu2.workers.dev/api/checklist", {
+      headers: { "Authorization": "Bearer " + key }, cache: "no-store"
+    });
+    if (!r.ok) throw new Error("http " + r.status);
+    const d = await r.json();
+    const items = (d.items || []).filter(x => (x.group_name || "") === "보드");
+    applyLive(items, "");
   } catch (e) {
-    return step.def;
+    setLive(false);
   }
 }
 
-function setStepState(id, value) {
-  try { localStorage.setItem("step_" + id, value); } catch (e) {}
+function applyLive(items, updated) {
+  liveItems = items.map(mapLive).filter(Boolean);
+  setLive(true, updated);
+  render();
+}
+
+function setLive(on, updated) {
+  liveOn = on;
+  const dot = document.getElementById("liveDot");
+  const txt = document.getElementById("liveText");
+  const st = document.getElementById("keyState");
+  dot.classList.toggle("on", on);
+  txt.textContent = on ? ("실시간 " + (updated || "연결됨")) : ("기준 " + UPDATED);
+  document.getElementById("keyBtn").textContent = on ? "🔑 연결됨 · 바꾸기" : "🔑 실시간 연결";
+  if (st) st.textContent = on ? "회의실과 연결됐어요" : "";
+}
+
+/* ---------------- 렌더 ---------------- */
+let activeTab = ss("boardTab") === "wait" ? "wait" : "now";
+
+function el(html) {
+  const d = document.createElement("div");
+  d.innerHTML = html.trim();
+  return d.firstElementChild;
+}
+
+function cardHTML(c) {
+  const st = cardStatus(c);
+  const label = c.status.cls === "block" && st === "block" ? c.status.label : (STATUS_LABEL[st] || c.status.label);
+  const who = (c.who || []).map(w => `<span class="who" style="--who:${WHO_COLOR[w] || "#6b7280"}">${w}</span>`).join("");
+  const bar = c.progress ? `<div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, c.progress)}%"></div></div>` : "";
+  const link = c.link ? `<a class="link-pill" href="${c.link.url}" target="_blank" rel="noopener">${c.link.label} ↗</a>` : "";
+  const pick = c.live ? "" : `<div class="pick">
+      <button data-id="${c.id}" data-v="doing" class="${st === "doing" ? "on" : ""}">🟡 진행 중</button>
+      <button data-id="${c.id}" data-v="wait" class="${st === "wait" ? "on" : ""}">⏳ 대기</button>
+      <button data-id="${c.id}" data-v="done" class="${st === "done" ? "on" : ""}">✅ 완료</button>
+    </div>`;
+  return `<article class="card ${c.live ? "live" : ""}" id="card-${c.id}">
+    <div class="card-top">
+      <span class="card-emoji">${c.live ? "🆕" : c.emoji}</span>
+      <div style="flex:1">
+        <h2 class="card-title">${c.title}</h2>
+        <div class="card-sub">${c.sub || ""}</div>
+      </div>
+    </div>
+    <div class="badges">${who}<span class="st ${st === "block" ? "block" : st}">${label}</span></div>
+    ${c.state ? `<div class="state">${c.state}</div>` : ""}
+    ${bar}${link}${pick}
+  </article>`;
 }
 
 function render() {
-  const sumEl = document.getElementById("summary");
-  const gridEl = document.getElementById("grid");
-  sumEl.innerHTML = "";
-  gridEl.innerHTML = "";
+  // 오늘 마무리
+  document.getElementById("doneCount").textContent = "(" + DONE_TODAY.length + ")";
+  document.getElementById("doneList").innerHTML = DONE_TODAY.map(t => `<li>✅ ${t}</li>`).join("");
 
-  PROJECTS.forEach((p) => {
-    const doneCount = p.steps.filter(s => getStepState(s) === "done").length;
-    const pct = Math.round((doneCount / p.steps.length) * 100);
+  const alertEl = document.getElementById("alertLine");
+  alertEl.hidden = false;
+  alertEl.textContent = ALERT;
 
-    const sc = document.createElement("div");
-    sc.className = "sum-card";
-    sc.innerHTML = `
-      <div class="sum-top"><span class="sum-emoji">${p.emoji}</span><span class="sum-pct">${pct}%</span></div>
-      <div class="sum-name">${p.name}</div>
-      <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-    `;
-    sc.onclick = () => {
-      const el = document.getElementById("proj-" + p.id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const liveNow = liveItems.filter(x => x.tab === "now");
+  const liveWait = liveItems.filter(x => x.tab === "wait");
+
+  // 활성 카드만 (완료는 아래로)
+  const daysort = a => (cardStatus(a) === "done" ? 1 : 0);
+
+  const nowList = [...liveNow, ...CARDS.now.slice().sort((a, b) => daysort(a) - daysort(b))];
+  const waitList = [...liveWait, ...CARDS.wait.slice().sort((a, b) => daysort(a) - daysort(b))];
+
+  document.getElementById("n-now").textContent = nowList.filter(c => cardStatus(c) !== "done").length;
+  document.getElementById("n-wait").textContent = waitList.filter(c => cardStatus(c) !== "done").length;
+
+  const gNow = document.getElementById("grid-now");
+  const gWait = document.getElementById("grid-wait");
+  gNow.innerHTML = nowList.length ? nowList.map(cardHTML).join("") : `<div class="empty">지금 바로 처리할 일이 없어요 🎉</div>`;
+  gWait.innerHTML = waitList.length ? waitList.map(cardHTML).join("") : `<div class="empty">승인 기다리는 일이 없어요 🎉</div>`;
+
+  gNow.hidden = activeTab !== "now";
+  gWait.hidden = activeTab !== "wait";
+  document.getElementById("tab-now").setAttribute("aria-selected", activeTab === "now" ? "true" : "false");
+  document.getElementById("tab-wait").setAttribute("aria-selected", activeTab === "wait" ? "true" : "false");
+  document.getElementById("tabNote").textContent = activeTab === "now"
+    ? "오늘·이번 주에 바로 끝낼 수 있는 일"
+    : "심사·승인·계정처럼 기다려야 끝나는 일";
+
+  // 메모
+  const memo = document.getElementById("memo-tab");
+  memo.value = ls("memo_tab_" + activeTab) || "";
+  memo.oninput = () => lsSet("memo_tab_" + activeTab, memo.value);
+
+  // 상태 버튼
+  document.querySelectorAll(".pick button").forEach(b => {
+    b.onclick = () => {
+      lsSet("card_" + b.dataset.id, b.dataset.v);
+      render();
     };
-    sumEl.appendChild(sc);
-
-    const card = document.createElement("article");
-    card.className = "proj";
-    card.id = "proj-" + p.id;
-    card.innerHTML = `
-      <div class="proj-head">
-        <div>
-          <h2 class="proj-title">${p.emoji} ${p.name}</h2>
-          <div class="proj-sub">${p.sub}</div>
-        </div>
-        <span class="badge ${p.badge.cls}">${p.badge.text} (${doneCount}/${p.steps.length})</span>
-      </div>
-      <div class="now-box"><strong>지금 상태</strong>${p.now}</div>
-      <ul class="steps"></ul>
-      ${p.link ? `<a class="link-pill" href="${p.link.url}">${p.link.label} ↗</a>` : ""}
-      <div class="memo-wrap">
-        <label class="memo-label" for="memo-${p.id}">내 메모</label>
-        <textarea class="memo" id="memo-${p.id}" placeholder="여기에 메모 남기시면 저장돼요"></textarea>
-      </div>
-    `;
-
-    const ul = card.querySelector(".steps");
-    p.steps.forEach(s => {
-      const st = getStepState(s);
-      const li = document.createElement("li");
-      li.className = "step";
-      li.dataset.state = st;
-      li.innerHTML = `
-        <span class="step-dot">${ICON[st]}</span>
-        <div>
-          <div class="step-title">${s.title}</div>
-          <div class="step-desc">${s.desc}</div>
-        </div>
-      `;
-      li.onclick = () => {
-        const next = ORDER[(ORDER.indexOf(getStepState(s)) + 1) % ORDER.length];
-        setStepState(s.id, next);
-        render();
-      };
-      ul.appendChild(li);
-    });
-
-    const ta = card.querySelector("textarea");
-    let savedMemo = null;
-    try { savedMemo = localStorage.getItem("memo_" + p.id); } catch (e) {}
-    if (savedMemo !== null) ta.value = savedMemo;
-    ta.addEventListener("input", () => {
-      try { localStorage.setItem("memo_" + p.id, ta.value); } catch (e) {}
-    });
-
-    gridEl.appendChild(card);
   });
 }
 
+/* ---------------- 이벤트 ---------------- */
+document.querySelectorAll(".tab").forEach(t => {
+  t.onclick = () => {
+    activeTab = t.dataset.tab;
+    ssSet("boardTab", activeTab);
+    render();
+  };
+});
+
+document.getElementById("keyBtn").onclick = () => {
+  document.getElementById("keybox").classList.toggle("open");
+};
+document.getElementById("keySave").onclick = () => {
+  const v = document.getElementById("keyInput").value.trim();
+  if (!v) return;
+  lsSet("boardKey", v);
+  document.getElementById("keybox").classList.remove("open");
+  fetchLive();
+};
+
 render();
+fetchLive();
 </script>
 </body>
 </html>
