@@ -3498,14 +3498,14 @@ function drawWater(dt, t) {
   ctx.fillRect(0, hy, W, H - hy);
 
   /* 물결 */
-  const rows = 22;
+  const rows = 28;
   for (let i = 0; i < rows; i++) {
     const p = i / (rows - 1);
     const y = hy + Math.pow(p, 1.5) * (H - hy);
-    const amp = 1.6 + p * 12;
-    const freq = 0.006 + p * 0.022;
-    ctx.strokeStyle = 'rgba(140,180,235,' + (0.035 + (1 - p) * 0.09).toFixed(3) + ')';
-    ctx.lineWidth = 0.7 + p * 1.8;
+    const amp = 1.4 + p * 9;
+    const freq = 0.008 + p * 0.020 + (i % 3) * 0.0035;
+    ctx.strokeStyle = 'rgba(140,180,235,' + (0.03 + (1 - p) * 0.075).toFixed(3) + ')';
+    ctx.lineWidth = 0.7 + p * 1.7;
     ctx.beginPath();
     for (let x = 0; x <= W + 12; x += 8) {
       const yy = y + Math.sin(x * freq + t * (0.55 + p * 1.1) + i * 1.7) * amp * (0.5 + 0.5 * Math.sin(t * 0.45 + i * 0.8));
@@ -3523,26 +3523,19 @@ function drawWater(dt, t) {
   ctx.fillStyle = mist;
   ctx.fillRect(0, hy - H * 0.02, W, H * 0.12);
 
-  /* 달빛 기둥 + 반사 */
+  /* 달빛 반사 */
   ctx.globalCompositeOperation = 'lighter';
-  const col = ctx.createLinearGradient(0, hy, 0, H);
-  col.addColorStop(0, 'rgba(190,220,255,0.10)');
-  col.addColorStop(0.35, 'rgba(170,205,255,0.05)');
-  col.addColorStop(1, 'rgba(150,190,255,0)');
-  ctx.fillStyle = col;
-  ctx.fillRect(mx - mr * 1.25, hy, mr * 2.5, H - hy);
-
-  for (let i = 0; i < 22; i++) {
-    const p = i / 22;
+  for (let i = 0; i < 26; i++) {
+    const p = i / 26;
     const y = hy + Math.pow(p, 1.35) * (H - hy) * 0.95;
-    const wob = Math.sin(t * 1.05 + i * 1.7) * mr * 0.5;
-    const wv = Math.max(10, mr * (1.5 - p * 0.8) * (0.4 + 0.6 * Math.abs(Math.sin(t * 0.9 + i))));
+    const wob = Math.sin(t * 1.05 + i * 1.7) * mr * 0.55;
+    const wv = Math.max(10, mr * (1.7 - p * 0.9) * (0.38 + 0.62 * Math.abs(Math.sin(t * 0.9 + i))));
     const rg2 = ctx.createRadialGradient(mx + wob, y, 0, mx + wob, y, wv);
-    rg2.addColorStop(0, 'rgba(214,234,255,' + (0.24 * (1 - p)).toFixed(3) + ')');
+    rg2.addColorStop(0, 'rgba(214,234,255,' + (0.30 * (1 - p)).toFixed(3) + ')');
     rg2.addColorStop(1, 'rgba(120,170,240,0)');
     ctx.fillStyle = rg2;
     ctx.beginPath();
-    ctx.ellipse(mx + wob, y, wv, 1.6 + p * 3.2, 0, 0, 6.2832);
+    ctx.ellipse(mx + wob, y, wv, 1.8 + p * 3.4, 0, 0, 6.2832);
     ctx.fill();
   }
   /* 수평선 빛 */
