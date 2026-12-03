@@ -3922,12 +3922,16 @@ function initTools() {
   });
   window.addEventListener('scroll', () => {
     if (!MUNG.on && isMungVisible()) startMung();
-    else if (MUNG.on && !isMungVisible()) stopMung();
+    else if (MUNG.on && !isMungVisible()) {
+      stopMung();
+      if (MUNG.sound) toggleMungSound(false);
+    }
   }, { passive: true });
   if (typeof IntersectionObserver === 'function') {
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        if (en.isIntersecting && !document.hidden) startMung(); else stopMung();
+        if (en.isIntersecting && !document.hidden) startMung();
+        else { stopMung(); if (MUNG.sound) toggleMungSound(false); }
       });
     }, { threshold: 0.12 });
     const st = mungStage();
