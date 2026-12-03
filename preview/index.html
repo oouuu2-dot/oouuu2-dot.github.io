@@ -3233,7 +3233,8 @@ function fireSprites() {
     const g = c.getContext('2d');
     const rg = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
     rg.addColorStop(0, 'rgba(' + rgb + ',1)');
-    rg.addColorStop(0.38, 'rgba(' + rgb + ',0.42)');
+    rg.addColorStop(0.5, 'rgba(' + rgb + ',0.5)');
+    rg.addColorStop(0.82, 'rgba(' + rgb + ',0.12)');
     rg.addColorStop(1, 'rgba(' + rgb + ',0)');
     g.fillStyle = rg;
     g.fillRect(0, 0, s, s);
@@ -3271,40 +3272,16 @@ function drawFire(dt, t) {
   ctx.fillStyle = gr;
   ctx.fillRect(0, baseY - H * 0.10, W, H - baseY + H * 0.10);
 
-  /* 장작 */
-  ctx.save();
-  ctx.translate(cx, baseY + 2);
-  ctx.lineCap = 'round';
-  const logW = Math.max(9, H * 0.030), logL = W * 0.155;
-  [[0.30], [-0.26]].forEach(row => {
-    ctx.save();
-    ctx.rotate(row[0]);
-    ctx.strokeStyle = '#150e09';
-    ctx.lineWidth = logW;
-    ctx.beginPath();
-    ctx.moveTo(-logL, 0);
-    ctx.lineTo(logL, 0);
-    ctx.stroke();
-    ctx.strokeStyle = 'rgba(196,120,54,0.42)';
-    ctx.lineWidth = Math.max(2, logW * 0.16);
-    ctx.beginPath();
-    ctx.moveTo(-logL + 8, -logW * 0.26);
-    ctx.lineTo(logL - 8, -logW * 0.26);
-    ctx.stroke();
-    ctx.restore();
-  });
-  ctx.restore();
-
-  /* 불빛 (타원 없이 자연스럽게) */
+  /* 불빛 */
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  ctx.translate(cx, baseY - H * 0.18);
-  ctx.scale(1, 0.44);
-  const R = W * 0.95;
+  ctx.translate(cx, baseY - H * 0.16);
+  ctx.scale(1, 0.46);
+  const R = W * 0.85;
   const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
-  halo.addColorStop(0, 'rgba(255,172,80,0.30)');
-  halo.addColorStop(0.3, 'rgba(236,112,36,0.12)');
-  halo.addColorStop(0.62, 'rgba(180,60,15,0.035)');
+  halo.addColorStop(0, 'rgba(255,170,78,0.20)');
+  halo.addColorStop(0.34, 'rgba(232,108,34,0.08)');
+  halo.addColorStop(0.7, 'rgba(160,52,12,0.022)');
   halo.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = halo;
   ctx.beginPath();
@@ -3312,41 +3289,67 @@ function drawFire(dt, t) {
   ctx.fill();
   ctx.restore();
 
-  /* 불꽃 — 부드러운 불티 입자로 태운다 */
-  const flick = 0.92 + 0.05 * Math.sin(t * 6.1) + 0.03 * Math.sin(t * 13.7);
+  /* 장작 */
+  ctx.save();
+  ctx.translate(cx, baseY + 4);
+  ctx.lineCap = 'round';
+  const logW = Math.max(11, H * 0.036), logL = W * 0.145;
+  [[0.34, '#2b1a0d'], [-0.28, '#241608'], [0.05, '#1b1108']].forEach(row => {
+    ctx.save();
+    ctx.rotate(row[0]);
+    ctx.strokeStyle = row[1];
+    ctx.lineWidth = logW;
+    ctx.beginPath();
+    ctx.moveTo(-logL, 0);
+    ctx.lineTo(logL, 0);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,138,52,0.32)';
+    ctx.lineWidth = Math.max(2, logW * 0.15);
+    ctx.beginPath();
+    ctx.moveTo(-logL + 6, -logW * 0.30);
+    ctx.lineTo(logL - 6, -logW * 0.30);
+    ctx.stroke();
+    ctx.restore();
+  });
+  ctx.restore();
 
+  /* 불꽃 — 몇 줄기 불티가 피어오르는 방식 */
+  const flick = 0.92 + 0.05 * Math.sin(t * 6.1) + 0.03 * Math.sin(t * 13.7);
   const S = fireSprites();
-  MUNG.acc = (MUNG.acc || 0) + 58 * dt;
+  const jets = [-0.085, -0.028, 0.03, 0.088];
+  MUNG.acc = (MUNG.acc || 0) + 76 * dt;
   const spawnN = Math.floor(MUNG.acc);
   MUNG.acc -= spawnN;
   for (let i = 0; i < spawnN; i++) {
-    const k = Math.random() - 0.5;
+    const j = Math.floor(Math.random() * jets.length);
+    const k = jets[j] + Math.sin(t * 0.9 + j * 1.7) * 0.012 + (Math.random() - 0.5) * 0.016;
+    const scale = 1 - Math.abs(k) * 3.0;
     MUNG.embers.push({
-      x: cx + k * W * 0.16 + (Math.random() - 0.5) * W * 0.03,
-      y: baseY - Math.random() * H * 0.02,
-      vx: (Math.random() - 0.5) * W * 0.05,
-      vy: -H * (0.38 + Math.random() * 0.34) * (1 - Math.abs(k) * 0.45) * flick,
+      x: cx + k * W + (Math.random() - 0.5) * W * 0.016,
+      y: baseY - Math.random() * H * 0.03,
+      vx: (Math.random() - 0.5) * W * 0.03,
+      vy: -H * (0.42 + Math.random() * 0.30) * scale * flick,
       age: 0,
-      max: 0.62 + Math.random() * 0.62,
-      r: H * (0.035 + Math.random() * 0.045) * (1 - Math.abs(k) * 0.3),
+      max: (0.5 + Math.random() * 0.55) * (0.72 + scale * 0.5),
+      r: H * (0.019 + Math.random() * 0.025) * (0.55 + scale * 0.65),
       wob: Math.random() * 6.28
     });
   }
-  if (MUNG.embers.length > 150) MUNG.embers.splice(0, MUNG.embers.length - 150);
+  if (MUNG.embers.length > 210) MUNG.embers.splice(0, MUNG.embers.length - 210);
 
   ctx.globalCompositeOperation = 'lighter';
   MUNG.embers = MUNG.embers.filter(p => {
     p.age += dt;
     const k = p.age / p.max;
     if (k >= 1) return false;
-    p.x += (p.vx + Math.sin(p.age * 5 + p.wob) * W * 0.055) * dt;
+    p.x += (p.vx + Math.sin(p.age * 4.2 + p.wob) * W * 0.05 * (0.35 + k)) * dt;
     p.y += p.vy * dt;
-    p.vy *= (1 - 0.55 * dt);
-    p.r += p.r * 1.5 * dt;
+    p.vy *= (1 - 0.5 * dt);
+    p.r += p.r * 1.25 * dt;
     const idx = Math.min(S.length - 1, Math.floor(k * S.length));
-    const a = (1 - k) * (0.20 - 0.09 * k) * (0.85 + 0.15 * Math.sin(t * 8.5 + p.wob));
+    const a = Math.pow(1 - k, 1.35) * 0.27 * (0.88 + 0.12 * Math.sin(t * 9 + p.wob));
     ctx.globalAlpha = Math.max(0, a);
-    const rx = p.r, ry = p.r * 1.45;
+    const rx = p.r, ry = p.r * 1.5;
     ctx.drawImage(S[idx], p.x - rx, p.y - ry, rx * 2, ry * 2);
     return true;
   });
