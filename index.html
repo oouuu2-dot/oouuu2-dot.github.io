@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>천기(天機) 사주 — 오늘의 운세·정통 사주·2026 신년운세·궁합</title>
-<meta name="description" content="생년월일시로 보는 정통 사주팔자. 만세력 기준 사주 명식과 오행 분석, 오늘의 운세, 2026년 병오년 신년운세, 두 사람의 궁합까지 한 번에 확인하세요.">
-<meta name="keywords" content="사주, 사주팔자, 만세력, 오늘의운세, 신년운세, 2026운세, 궁합, 오행, 십신, 일주">
+<title>천기(天機) 사주 — 오늘의 운세·정통 사주·2026 신년운세·궁합·부적</title>
+<meta name="description" content="생년월일시로 보는 정통 사주팔자. 만세력 기준 사주 명식과 오행 분석, 오늘의 운세, 2026년 병오년 신년운세, 연인·친구·가족 궁합, 부족한 오행을 채우는 맞춤 부적 배경화면과 불멍·물멍 힐링까지 한 곳에서.">
+<meta name="keywords" content="사주, 사주팔자, 만세력, 오늘의운세, 신년운세, 2026운세, 궁합, 커플궁합, 오행, 십신, 일주, 부적, 폰배경화면, 불멍, 물멍">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://oouuu2-dot.github.io/">
 <meta name="theme-color" content="#0d0b09">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oouuu2-dot.github.io/">
 <meta property="og:site_name" content="천기 사주">
-<meta property="og:title" content="천기(天機) 사주 — 오늘의 운세·정통 사주·2026 신년운세·궁합">
-<meta property="og:description" content="생년월일시로 읽는 나의 결. 만세력 기준 사주 명식, 오늘의 운세, 2026 신년운세, 궁합을 무료로 확인하세요.">
+<meta property="og:title" content="천기(天機) 사주 — 오늘의 운세·정통 사주·2026 신년운세·궁합·부적">
+<meta property="og:description" content="생년월일시로 읽는 나의 결. 만세력 기준 사주 명식, 오늘의 운세, 2026 신년운세, 궁합, 맞춤 부적 배경화면까지 무료로.">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0b09'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c8a96a' font-family='serif'%3E%E5%A4%A9%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -775,6 +775,108 @@ body.modal-open{overflow:hidden}
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ============================================================
+   9. 궁합 관계 유형 · 맞춤 부적 · 멍타임
+   ============================================================ */
+@media(max-width:520px){.topnav{gap:12px}.topnav .nav-about{display:none}}
+
+/* 선택 칩 */
+.chip-row{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:99px;
+  border:1px solid rgba(200,169,106,.2);background:rgba(200,169,106,.035);
+  color:var(--muted-2);font-size:12.5px;line-height:1.5;transition:.18s;white-space:nowrap;
+}
+.chip b{font-family:var(--hanja);font-weight:400;color:var(--gold-dim);font-size:13px;letter-spacing:0}
+.chip .dotc{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.06)}
+.chip:hover{border-color:var(--line-strong);color:var(--cream-2)}
+.chip.on{background:linear-gradient(180deg,rgba(200,169,106,.18),rgba(200,169,106,.06));color:var(--gold-2);border-color:rgba(200,169,106,.45)}
+.chip.on b{color:var(--gold-2)}
+.rel-cards{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:700px){.rel-cards{grid-template-columns:1fr 1fr}}
+.rel-card{padding:14px 15px;border-radius:12px;border:1px solid rgba(200,169,106,.14);background:rgba(200,169,106,.03)}
+.rel-card .rc-k{font-size:10.5px;letter-spacing:.12em;color:var(--gold-dim);margin-bottom:5px}
+.rel-card p{margin:0;font-size:12.8px;line-height:1.75;color:var(--cream-2)}
+.one-line-box{
+  margin-top:14px;padding:12px 14px;border-radius:11px;font-size:12.5px;line-height:1.7;
+  background:rgba(75,127,212,.07);border:1px solid rgba(75,127,212,.2);color:#c7d6ef;word-break:break-all;
+}
+
+/* 도구 섹션 */
+.tools{margin:60px 0 0}
+.tools-tabs{position:static;margin:22px 0 0}
+.tools-note{font-size:11.5px;color:#6f6350;line-height:1.75;margin:0}
+
+/* 부적 */
+.bujeok-wrap{display:grid;gap:20px;grid-template-columns:1fr;margin-top:20px}
+@media(min-width:840px){.bujeok-wrap{grid-template-columns:minmax(0,330px) 1fr;align-items:start}}
+.bujeok-stage{
+  display:grid;place-items:center;padding:14px;border-radius:var(--r-lg);
+  border:1px solid rgba(200,169,106,.16);
+  background:radial-gradient(circle at 50% 0%, rgba(200,169,106,.08), transparent 65%), rgba(10,8,6,.6);
+}
+#bujeokCanvas{
+  width:100%;max-width:300px;height:auto;border-radius:16px;display:block;
+  box-shadow:0 26px 60px -28px #000, 0 0 0 1px rgba(200,169,106,.2);background:#0b0806;
+}
+.bujeok-controls{display:grid;gap:16px}
+.bujeok-actions{display:flex;gap:8px;flex-wrap:wrap}
+.bujeok-actions .btn{flex:1 1 170px;width:auto}
+
+/* 멍타임 */
+.mung-stage{
+  position:relative;margin-top:20px;border-radius:var(--r-lg);overflow:hidden;
+  border:1px solid rgba(200,169,106,.16);background:#050403;box-shadow:var(--shadow);
+  height:clamp(380px,66vh,580px);
+}
+#mungCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mung-wishes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.mung-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:3}
+.mung-modes{width:auto;background:rgba(8,6,5,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.mung-modes label{flex:0 0 auto}
+.mung-modes span{padding:7px 13px;font-size:12.5px}
+.mung-modes input:checked + span{background:linear-gradient(180deg, rgba(200,169,106,.92), rgba(170,140,80,.92))}
+.mung-timer-chip{
+  flex:0 0 auto;padding:8px 13px;border-radius:99px;font-size:12.5px;letter-spacing:.06em;
+  background:rgba(8,6,5,.6);border:1px solid rgba(200,169,106,.22);color:var(--cream-2);
+  font-variant-numeric:tabular-nums;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.mung-timer-chip.on{border-color:rgba(200,169,106,.55);color:var(--gold-2);box-shadow:0 0 18px rgba(200,169,106,.25)}
+.mung-bottom{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:flex-end;z-index:3}
+.mung-sound{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:99px;font-size:12.5px;
+  background:rgba(8,6,5,.6);border:1px solid rgba(200,169,106,.25);color:var(--cream-2);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.mung-sound b{font-weight:500}
+.mung-sound.on{border-color:rgba(200,169,106,.62);color:var(--gold-2);background:rgba(40,28,14,.62)}
+.wish{
+  position:absolute;bottom:-6px;left:50%;max-width:80%;
+  padding:8px 15px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-size:13px;letter-spacing:.01em;color:#f8ecd4;
+  background:rgba(24,15,8,.5);border:1px solid rgba(255,190,110,.42);
+  box-shadow:0 0 22px rgba(255,150,50,.45), 0 0 60px rgba(255,120,20,.16);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  animation:wishRise var(--dur,11s) linear forwards;
+  will-change:transform,opacity;
+}
+.mung-stage[data-mode="water"] .wish{
+  color:#e4f0ff;background:rgba(8,14,26,.48);border-color:rgba(150,200,255,.45);
+  box-shadow:0 0 22px rgba(110,170,255,.4), 0 0 60px rgba(80,130,255,.16);
+}
+@keyframes wishRise{
+  0%{opacity:0;transform:translate(-50%,0) scale(.9)}
+  10%{opacity:1}
+  72%{opacity:.95}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)), var(--dy,-460px)) scale(1.06)}
+}
+.mung-controls{margin-top:14px;display:grid;gap:12px}
+.mung-wish-form{display:flex;gap:8px;flex-wrap:wrap}
+.mung-wish-form .input{flex:1 1 210px;height:46px}
+.mung-wish-form .btn{flex:0 0 auto;width:auto;height:46px;padding:0 18px;font-size:14px;border-radius:11px}
+.mung-timers{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.mt-label{font-size:11.5px;letter-spacing:.1em;color:#7f7158;margin-right:2px}
 </style>
 <!-- Google AdSense — 사이트 인증/자동광고 (게시자 ID: pub-7719154363303772) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7719154363303772" crossorigin="anonymous"></script>
@@ -787,7 +889,8 @@ body.modal-open{overflow:hidden}
       <span class="brand-name">천기<b>사주</b></span>
     </a>
     <nav class="topnav">
-      <a href="#about">이용안내</a>
+      <a href="#about" class="nav-about">이용안내</a>
+      <a href="#tools">부적·멍타임</a>
       <a href="#formCard" class="nav-cta">내 사주 보기</a>
     </nav>
   </div>
@@ -797,12 +900,14 @@ body.modal-open{overflow:hidden}
   <section class="hero" id="top">
     <p class="eyebrow">만세력 기준 · 사주명리</p>
     <h1>오늘의 나를,<br><em>사주</em> 한 장.</h1>
-    <p class="lede">생년월일시 하나로 사주팔자와 오행의 균형을 읽고, 오늘의 운세부터 2026년 병오년의 흐름, 두 사람의 궁합까지 한 번에 확인하세요.</p>
+    <p class="lede">생년월일시 하나로 사주팔자와 오행의 균형을 읽고, 오늘의 운세부터 2026년 병오년의 흐름, 두 사람의 궁합까지 한 번에 확인하세요. 부족한 기운을 담은 맞춤 부적 배경화면과 불멍·물멍 쉼터도 함께 있습니다.</p>
     <div class="hero-badges">
       <span><i>命</i>정통 사주팔자</span>
       <span><i>運</i>오늘의 운세</span>
       <span><i>年</i>2026 신년운세</span>
       <span><i>合</i>궁합</span>
+      <span><i>符</i>맞춤 부적</span>
+      <span><i>火</i>불멍·물멍</span>
     </div>
   </section>
 
@@ -898,11 +1003,11 @@ body.modal-open{overflow:hidden}
     <!-- ADSENSE_SLOT_2_MID : 결과 중간 (사주 명식 아래 · 탭 위) -->
     <div class="ad-slot" id="ad-mid"></div>
 
-    <div class="tabs" role="tablist" aria-label="사주 결과 메뉴">
+    <div class="tabs" id="tabsMain" role="tablist" aria-label="사주 결과 메뉴">
       <button class="tab" role="tab" aria-selected="true" aria-controls="panel-today" id="tab-today" data-tab="today"><span class="t-ic">☀</span>오늘의 운세</button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="panel-saju" id="tab-saju" data-tab="saju"><span class="t-ic">命</span>정통 사주·오행</button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="panel-year" id="tab-year" data-tab="year"><span class="t-ic">年</span>2026 신년운세</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-love" id="tab-love" data-tab="love"><span class="t-ic">合</span>궁합 보기</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-love" id="tab-love" data-tab="love"><span class="t-ic">合</span>궁합</button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="panel-tarot" id="tab-tarot" data-tab="tarot"><span class="t-ic">☾</span>오늘의 카드</button>
     </div>
 
@@ -915,6 +1020,19 @@ body.modal-open{overflow:hidden}
 
   <!-- ADSENSE_SLOT_3_BOTTOM : 하단 배너 (결과 아래 · 이용안내 위) -->
   <div class="ad-slot" id="ad-bottom"></div>
+
+  <!-- ===================== 천기 놀이터 : 맞춤 부적 · 멍타임 ===================== -->
+  <section class="tools" id="tools">
+    <p class="eyebrow" style="margin-bottom:12px">천기 놀이터</p>
+    <h2 class="guide-title">부적 한 장, 불멍 한 시간.</h2>
+    <p class="guide-lede">사주에서 부족한 기운을 색과 글자로 담은 폰 배경화면을 만들고, 모닥불과 밤바다 앞에서 잠깐 멍 때려 보세요. 사주를 보지 않아도 지금 바로 쓸 수 있습니다.</p>
+    <div class="tabs tools-tabs" role="tablist" aria-label="부적과 멍타임">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="panel-bujeok" id="tab-bujeok" data-ttab="bujeok"><span class="t-ic">符</span>맞춤 부적</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="panel-mung" id="tab-mung" data-ttab="mung"><span class="t-ic">火</span>멍타임</button>
+    </div>
+    <section class="panel" id="panel-bujeok" role="tabpanel" aria-labelledby="tab-bujeok"></section>
+    <section class="panel" id="panel-mung" role="tabpanel" aria-labelledby="tab-mung" hidden></section>
+  </section>
 
 
   <section class="guide" id="guide">
@@ -974,6 +1092,7 @@ body.modal-open{overflow:hidden}
       <p>이 페이지는 입력값을 서버로 보내지 않습니다. 모든 계산은 이용자의 브라우저에서 자바스크립트로만 처리되며, 입력값을 저장하거나 제3자에게 제공하지 않습니다. ‘공유’를 누르면 결과 재현에 필요한 최소 정보(이름·성별·생년월일시)가 링크 주소에 담길 수 있으니, 공유 전에 확인해 주세요.</p>
       <p style="margin-top:8px"><button class="f-link" type="button" data-modal="privacyModal">개인정보처리방침 전문 보기</button></p>
     </details>
+    <p style="margin-top:14px">맞춤 부적 이미지와 멍타임은 모두 브라우저 안에서 직접 그려지고 합성되며, 서버로 전송되거나 저장되지 않습니다. 부적 이미지는 개인적인 용도로 자유롭게 저장해 사용하실 수 있습니다.</p>
     <p class="muted" style="margin-top:14px">※ 본 서비스는 오락과 자기 성찰을 위한 참고 자료이며, 의료·투자·법률 등 중요한 결정의 근거로 사용할 수 없습니다.</p>
     <p class="muted"><button class="f-link" type="button" data-modal="disclaimerModal">면책조항 전문 보기</button></p>
   </section>
@@ -1830,7 +1949,14 @@ function yearFortune(ch, year) {
 }
 
 /* ---------- 궁합 ---------- */
-function compatibility(a, b) {
+const REL_TYPES = [
+  { key: 'love', label: '연인·부부', hanja: '緣', subs: ['감정', '성격', '생활'] },
+  { key: 'friend', label: '친구·동료', hanja: '友', subs: ['호흡', '성격', '생활'] },
+  { key: 'family', label: '아이·가족', hanja: '家', subs: ['정서', '성격', '생활'] }
+];
+const relType = key => REL_TYPES.filter(t => t.key === key)[0] || REL_TYPES[0];
+
+function compatibility(a, b, rel) {
   const s = (() => { // 일간 오행 관계
     const ea = GAN_EL[a.p.day.g], eb = GAN_EL[b.p.day.g];
     if (ea === eb) return { v: 6, txt: '같은 오행 — 닮아서 편안하지만 변화가 적습니다' };
@@ -1886,7 +2012,73 @@ function compatibility(a, b) {
   if (!plus.length) plus.push('두 사람 모두 현실적인 편이라 생활이 안정됩니다');
   if (!warn.length) warn.push('큰 충돌은 없지만, 무관심이 가장 큰 적입니다');
 
-  return { score, grade, sub: { emo, per, lif }, plus, warn, advice, dayRel, yearRel };
+  const type = relType(rel);
+  const relAdvice = relationAdvice(score, type.key, { element: s.v, ganHap, dayRel, yearRel, fill: score > 0 && plus.some(x => x.indexOf('채워') >= 0) });
+
+  return { score, grade, sub: { emo, per, lif }, plus, warn, advice, dayRel, yearRel, rel: type.key, relAdvice };
+}
+
+/* 관계별 조언 — 점수는 두 사주의 관계로 같고, 해석만 관계에 맞게 달라집니다. */
+function relationAdvice(score, rel, c) {
+  const band = score >= 80 ? 'high' : score >= 65 ? 'mid' : 'low';
+  const bond = c.dayRel.includes('육합') || c.dayRel.includes('삼합');
+  const clash = c.dayRel.includes('충') || c.dayRel.includes('형');
+  const fill = c.element > 0;
+  const out = [];
+
+  if (rel === 'love') {
+    out.push({ k: '마음의 온도',
+      t: band === 'high'
+        ? '서로의 기운이 잘 맞아 감정이 편안하게 흐릅니다. 좋아하는 마음을 아끼지 말고 말과 행동으로 자주 표현하세요.'
+        : band === 'mid'
+        ? '애정은 있지만 표현하는 방식이 다릅니다. 하루 10분, 서로의 하루를 말로 풀어놓는 시간을 정해 두면 오해가 크게 줄어듭니다.'
+        : '마음이 앞서면 말이 상처가 되기 쉽습니다. 다투더라도 사실과 감정을 나눠서 말하는 연습이 필요합니다.' });
+    out.push({ k: '함께 사는 법',
+      t: bond
+        ? '같은 공간에 있는 것만으로 편안해집니다. 각자 할 일을 하면서도 곁을 지켜주는 방식이 이 관계에 잘 맞습니다.'
+        : clash
+        ? '생활 리듬과 취향이 달라 부딪히기 쉽습니다. 돈·시간·집안일의 규칙을 미리 말로 정해 두면 갈등이 훨씬 줄어듭니다.'
+        : '생활 방식이 크게 다르지 않아 무난합니다. 다만 익숙함에 기대지 말고 새로운 데이트를 한 달에 한 번은 시도해 보세요.' });
+    out.push({ k: '오래 가는 조건',
+      t: band === 'high'
+        ? '결혼·동거처럼 삶을 합치는 결정도 무리 없이 맞춰집니다. 큰 결정은 혼자 정하지 말고 함께 의논하세요.'
+        : band === 'mid'
+        ? '장기 계획은 서로의 속도를 확인하며 세우세요. 한 사람이 끌고 가면 다른 사람이 서서히 지칩니다.'
+        : '서로를 바꾸려 하기보다 역할을 나누세요. 감정보다 약속과 규칙으로 관계를 설계하면 안정됩니다.' });
+  } else if (rel === 'friend') {
+    out.push({ k: '말이 통하는 정도',
+      t: band === 'high'
+        ? '말이 잘 통하고 함께 있으면 기운이 올라가는 사이입니다. 좋은 기회는 이 사람과 나눠 가지면 더 커집니다.'
+        : band === 'mid'
+        ? '취향은 다르지만 대화가 되는 사이입니다. 서로의 영역을 인정하면 오래 가는 친구가 됩니다.'
+        : '생각의 결이 많이 다릅니다. 가까이 붙기보다 적당한 거리를 두면 오히려 편하고 오래 갑니다.' });
+    out.push({ k: '돈과 일',
+      t: clash
+        ? '돈거래나 동업은 피하는 편이 좋습니다. 함께 일해야 한다면 역할과 정산 방식을 문서로 남기세요.'
+        : '함께 일하거나 작은 돈이 오갈 때 오히려 관계가 돈독해집니다. 다만 큰 금액은 반드시 문서로 남기세요.' });
+    out.push({ k: '오래 가는 조건',
+      t: bond
+        ? '한 번 맺으면 오래 가는 인연입니다. 연락이 뜸해도 서운해하지 말고 먼저 안부를 전해 보세요.'
+        : fill
+        ? '서로에게 없는 기운을 채워 주는 사이입니다. 힘들 때 기대는 편이 좋고, 도움을 청하는 것을 미루지 마세요.'
+        : '비슷한 부분이 많아 편하지만 자극이 적습니다. 새로운 것을 함께 배우면 관계가 다시 살아납니다.' });
+  } else {
+    out.push({ k: '정서의 결',
+      t: band === 'high'
+        ? '기운이 서로를 채워 주어 곁에만 있어도 안심이 됩니다. 아이의 기질을 고치려 하지 말고 그대로 인정해 주세요.'
+        : band === 'mid'
+        ? '애정은 깊지만 표현 방식이 다릅니다. 잔소리보다 함께하는 시간이 훨씬 크게 작용하는 사이입니다.'
+        : '감정의 파도가 크게 오갈 수 있습니다. 기대를 낮추고 작은 약속을 지키는 것이 신뢰를 쌓는 길입니다.' });
+    out.push({ k: '기대와 역할',
+      t: clash
+        ? '기대치가 어긋나기 쉽습니다. 잘했을 때 칭찬하고, 규칙은 한두 개만 정해 일관되게 지켜 주세요.'
+        : '역할이 자연스럽게 나뉩니다. 각자가 잘하는 것을 맡기면 집안의 기운이 안정됩니다.' });
+    out.push({ k: '오래 가는 조건',
+      t: fill
+        ? '이 사람이 내게 없는 기운을 채워 줍니다. 배우는 마음으로 대하면 관계가 깊어집니다.'
+        : '서로 닮은 부분이 많아 편하지만 같은 곳에서 함께 지칠 수 있습니다. 각자의 쉼을 따로 챙겨 주세요.' });
+  }
+  return out;
 }
 
 /* ---------- AI 프롬프트 ---------- */
@@ -2353,17 +2545,35 @@ function halfText(v, label) {
 }
 
 /* ---------- 궁합 ---------- */
+let COMP_REL = 'love';
+
+function relChipsHTML() {
+  return `<div class="chip-row" id="relRow">${REL_TYPES.map(t =>
+    `<button class="chip ${t.key === COMP_REL ? 'on' : ''}" type="button" data-rel="${t.key}">${t.label} <b>${t.hanja}</b></button>`).join('')}</div>`;
+}
+function bindRelChips() {
+  $$('#relRow .chip').forEach(c => c.addEventListener('click', () => {
+    COMP_REL = c.dataset.rel;
+    $$('#relRow .chip').forEach(x => x.classList.toggle('on', x === c));
+    if (PARTNER && CH) { COMP = compatibility(CH, PARTNER, COMP_REL); renderLove(); }
+  }));
+}
+
 function renderLove() {
   const panel = $('#panel-love');
   if (!COMP) {
     panel.innerHTML = `
       <div class="box">
-        <h3 style="margin-bottom:4px">상대방의 사주를 입력하세요</h3>
-        <p class="sub">두 사람의 일주·오행 상생상극으로 궁합을 봅니다. 입력값은 서버로 전송되지 않습니다.</p>
+        <h3 style="margin-bottom:4px">누구와의 궁합을 볼까요?</h3>
+        <p class="sub">두 사람의 일간·일지·오행 상생상극으로 궁합을 봅니다. 관계 유형을 고르면 같은 사주라도 조언이 달라집니다.</p>
+        <div class="field">
+          <span class="field-label">관계 유형</span>
+          ${relChipsHTML()}
+        </div>
         <form id="loveForm" class="couple-form" novalidate>
           <div class="field">
             <label class="field-label" for="pName">상대방 이름 <span class="opt">선택</span></label>
-            <input class="input" id="pName" type="text" maxlength="20" placeholder="이름">
+            <input class="input" id="pName" type="text" maxlength="20" autocomplete="off" placeholder="이름">
           </div>
           <div class="row two">
             <div class="field"><span class="field-label">성별</span>
@@ -2387,16 +2597,25 @@ function renderLove() {
           </div>
           <button class="btn" type="submit">궁합 보기</button>
         </form>
+        <p class="privacy-note" style="margin-top:12px">입력값은 서버로 전송되지 않고, 결과를 공유할 때만 링크 주소에 담깁니다.</p>
       </div>`;
+    bindRelChips();
     initPartnerForm();
     return;
   }
 
   const c = COMP;
   const a = CH, b = PARTNER;
+  const type = relType(c.rel || COMP_REL);
   const nmA = a.input.name ? esc(a.input.name) : '나';
   const nmB = b.input.name ? esc(b.input.name) : '상대';
+  const sym = type.key === 'love' ? '💑' : type.key === 'friend' ? '🤝' : '🏠';
   panel.innerHTML = `
+    <div class="field" style="margin-bottom:18px">
+      <span class="field-label">관계 유형 <span class="opt">같은 사주, 다른 조언</span></span>
+      ${relChipsHTML()}
+    </div>
+
     <div class="pair-head">
       <div class="pair-person">
         <div class="pp-name">${nmA}</div>
@@ -2416,45 +2635,66 @@ function renderLove() {
         <div class="val"><b>${c.score}</b><span>궁합</span></div>
       </div>
       <div>
+        <div class="tag-row" style="margin:0 0 6px"><span class="tag">${sym} ${type.label}</span><span class="tag">${c.grade}</span></div>
         <h3 style="font-family:var(--serif);font-size:22px;margin:0 0 6px">${c.grade}</h3>
         <p style="margin:0;font-size:13.5px;color:var(--cream-2);line-height:1.8">${c.advice}</p>
         <div class="sub-meters">
-          ${meter('감정 궁합', c.sub.emo)}
-          ${meter('성격 궁합', c.sub.per)}
-          ${meter('생활 궁합', c.sub.lif)}
+          ${meter(type.subs[0] + ' 궁합', c.sub.emo)}
+          ${meter(type.subs[1] + ' 궁합', c.sub.per)}
+          ${meter(type.subs[2] + ' 궁합', c.sub.lif)}
         </div>
       </div>
     </div>
 
     <div class="panel-grid two" style="margin-top:16px">
-      <div class="box"><h3><span class="mark ok">✓</span>케미 포인트</h3>
+      <div class="box"><h3><span class="mark ok">✓</span>잘 맞는 점</h3>
         <div class="chem-list">${c.plus.map(t => `<div class="chem">${t}</div>`).join('')}</div>
       </div>
-      <div class="box"><h3><span class="mark no">!</span>주의할 점</h3>
+      <div class="box"><h3><span class="mark no">!</span>조심할 점</h3>
         <div class="chem-list">${c.warn.map(t => `<div class="chem warn">${t}</div>`).join('')}</div>
       </div>
     </div>
 
-    <div class="tip" style="margin-top:16px"><span>💞</span><div><b>관계 조언:</b> ${relationAdvice(c)}</div></div>
+    <div class="sec-title" style="margin-top:26px"><span class="num">${type.hanja}</span>${type.label} 맞춤 조언</div>
+    <div class="rel-cards">
+      ${c.relAdvice.map(r => `<div class="rel-card"><div class="rc-k">${r.k}</div><p>${r.t}</p></div>`).join('')}
+    </div>
 
-    <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn ghost small" id="btnLoveCopy" type="button">궁합 결과 복사</button>
+    <div class="one-line-box" id="compatLine">${esc(compatOneLine())}</div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost small" id="btnLoveLine" type="button">한 줄로 복사</button>
+      <button class="btn ghost small" id="btnLoveShare" type="button">공유하기</button>
       <button class="btn ghost small" id="btnLoveAgain" type="button">다른 상대와 보기</button>
     </div>
+    <p class="muted" style="font-size:11.5px;margin-top:10px">점수는 두 사람 사주의 관계로 계산되어 관계 유형을 바꿔도 같습니다. 위 조언만 관계에 맞게 달라집니다.</p>
   `;
+  bindRelChips();
   $('#btnLoveAgain').addEventListener('click', () => { COMP = null; PARTNER = null; renderLove(); });
-  $('#btnLoveCopy').addEventListener('click', () => copyText(compatText(), '궁합 결과를 복사했어요'));
+  $('#btnLoveLine').addEventListener('click', () => copyText(compatOneLine(), '궁합을 한 줄로 복사했어요'));
+  $('#btnLoveShare').addEventListener('click', shareCompat);
 }
 
-function relationAdvice(c) {
-  if (c.score >= 80) return '서로의 강점을 살려 역할을 나누면 시너지가 큽니다. 함께하는 목표를 하나 정해 보세요.';
-  if (c.score >= 65) return '좋은 부분은 살리고 부딪히는 부분은 규칙으로 정하세요. 말보다 약속이 관계를 지켜줍니다.';
-  return '서로를 바꾸려 하지 말고, 각자의 공간과 리듬을 인정하세요. 다름이 곧 채움이라는 걸 기억하세요.';
-}
-function compatText() {
+function compatOneLine() {
   const c = COMP, a = CH, b = PARTNER;
-  return `💞 궁합 결과 — 천기(天機)\n${a.input.name || '나'}(${GAN[a.p.day.g]}${JI[a.p.day.j]}일주) × ${b.input.name || '상대'}(${GAN[b.p.day.g]}${JI[b.p.day.j]}일주)\n궁합 ${c.score}점 · ${c.grade}\n감정 ${c.sub.emo} / 성격 ${c.sub.per} / 생활 ${c.sub.lif}\n\n케미: ${c.plus.join(' / ')}\n주의: ${c.warn.join(' / ')}\n\n${c.advice}\n\n나도 보기 → ${location.href.split('?')[0]}`;
+  if (!c) return '';
+  const type = relType(c.rel || COMP_REL);
+  const sym = type.key === 'love' ? '💑' : type.key === 'friend' ? '🤝' : '🏠';
+  const nmA = (a.input.name || '나').trim();
+  const nmB = (b.input.name || '상대').trim();
+  return `${sym} ${nmA} × ${nmB} ${type.label} 궁합 ${c.score}점 · ${c.grade} | ${type.subs[0]} ${c.sub.emo} · ${type.subs[1]} ${c.sub.per} · ${type.subs[2]} ${c.sub.lif} · ${GAN[a.p.day.g]}${JI[a.p.day.j]}일주 × ${GAN[b.p.day.g]}${JI[b.p.day.j]}일주 — 천기사주`;
 }
+
+async function shareCompat() {
+  const text = compatOneLine();
+  const url = buildShareUrl();
+  if (navigator.share) {
+    try { await navigator.share({ title: '천기 사주 궁합', text, url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  await copyText(text + '\n' + url, '궁합 한 줄과 링크를 복사했어요');
+}
+
+
 
 /* ---------- 타로 ---------- */
 let tarotIdx = null, tarotFlipped = false, tarotDrawn = false;
@@ -2527,7 +2767,1184 @@ function renderAll(ch) {
   renderYear();
   renderLove();
   renderTarot();
+  if (typeof syncBujeokAuto === 'function') syncBujeokAuto();
   switchTab('today');
+}
+/* ============================================================
+   천기 사주 — 맞춤 부적(폰 배경화면) · 멍타임(불멍·물멍)
+   · 모든 이미지/사운드는 브라우저 안에서 직접 생성합니다.
+   · 외부 이미지·오디오·CDN 의존성 0.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   0. 공통
+   ------------------------------------------------------------ */
+function bzA(hex, a) {
+  const h = String(hex).replace('#', '');
+  const s = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const n = parseInt(s, 16) || 0;
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function bzRound(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.lineTo(x + w - rr, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+  ctx.lineTo(x + w, y + h - rr);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+  ctx.lineTo(x + rr, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+  ctx.lineTo(x, y + rr);
+  ctx.quadraticCurveTo(x, y, x + rr, y);
+  ctx.closePath();
+}
+
+/* ------------------------------------------------------------
+   1. 맞춤 부적 — 1080×1920 캔버스
+   ------------------------------------------------------------ */
+const BUJEOK_THEMES = [
+  { key: 'wealth', label: '재물', hanja: '財', main: '財', sub: '金運大吉', spell: ['金', '玉', '滿', '堂'], tail: '재물 · 금전운' },
+  { key: 'health', label: '건강', hanja: '壽', main: '壽', sub: '無病長壽', spell: ['健', '康', '平', '安'], tail: '건강 · 회복' },
+  { key: 'love', label: '연애', hanja: '緣', main: '緣', sub: '良緣成就', spell: ['天', '作', '之', '合'], tail: '연애 · 인연' },
+  { key: 'pass', label: '합격·취업', hanja: '成', main: '成', sub: '合格必勝', spell: ['合', '格', '必', '勝'], tail: '합격 · 취업 · 일' }
+];
+const BZ_SERIF = '"Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo","Noto Serif KR",serif';
+const BZ_SANS = '"Noto Sans CJK KR","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+
+const BZ = { el: 3, theme: 'wealth', wish: '', userPicked: false };
+
+function bzTheme() {
+  return BUJEOK_THEMES.filter(t => t.key === BZ.theme)[0] || BUJEOK_THEMES[0];
+}
+
+function drawBujeok() {
+  const cv = $('#bujeokCanvas');
+  if (!cv) return;
+  const W = 1080, H = 1920;
+  const ctx = cv.getContext('2d');
+  const theme = bzTheme();
+  const el = EL[BZ.el] || EL[3];
+
+  /* ---- 배경 ---- */
+  ctx.clearRect(0, 0, W, H);
+  let g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#15110b');
+  g.addColorStop(0.42, '#0d0a07');
+  g.addColorStop(1, '#060504');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  const glow = ctx.createRadialGradient(W / 2, H * 0.40, 30, W / 2, H * 0.40, W * 0.9);
+  glow.addColorStop(0, bzA(el.hex, 0.17));
+  glow.addColorStop(0.5, bzA(el.hex, 0.06));
+  glow.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  /* ---- 한지 질감 (고정 시드) ---- */
+  let sd = 20261204;
+  const rr = () => { sd = (Math.imul(sd, 1103515245) + 12345) & 0x7fffffff; return sd / 0x7fffffff; };
+  for (let i = 0; i < 2800; i++) {
+    const x = rr() * W, y = rr() * H, a = rr() * 0.05;
+    ctx.fillStyle = 'rgba(255,240,210,' + a.toFixed(3) + ')';
+    ctx.fillRect(x, y, rr() * 2 + 1, rr() * 2 + 1);
+  }
+  ctx.strokeStyle = 'rgba(255,236,200,0.018)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 46; i++) {
+    const x = rr() * W;
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x + (rr() * 40 - 20), H);
+    ctx.stroke();
+  }
+
+  /* ---- 중심 원 궤도 ---- */
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const cy = H * 0.40;
+  for (let k = 0; k < 3; k++) {
+    ctx.beginPath();
+    ctx.arc(W / 2, cy, 236 + k * 38, Math.PI * 0.12, Math.PI * 0.88);
+    ctx.strokeStyle = bzA(el.hex, 0.13 - k * 0.03);
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(W / 2, cy, 236 + k * 38, Math.PI * 1.12, Math.PI * 1.88);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  /* ---- 주문 문자 (사방) ---- */
+  const R = 318;
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  theme.spell.forEach((ch, i) => {
+    const a = -Math.PI / 2 + i * Math.PI / 2;
+    const x = W / 2 + Math.cos(a) * R, y = cy + Math.sin(a) * R;
+    ctx.font = '400 74px ' + BZ_SERIF;
+    ctx.fillStyle = bzA(el.hex, 0.42);
+    ctx.fillText(ch, x, y);
+  });
+  ctx.restore();
+
+  /* ---- 큰 글자 ---- */
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.shadowColor = bzA(el.hex, 0.85);
+  ctx.shadowBlur = 70;
+  ctx.fillStyle = bzA(el.hex, 0.97);
+  ctx.font = '700 430px ' + BZ_SERIF;
+  ctx.fillText(theme.main, W / 2, cy);
+  ctx.shadowBlur = 0;
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(255,246,222,0.30)';
+  ctx.strokeText(theme.main, W / 2, cy);
+  ctx.restore();
+
+  /* ---- 소제목 ---- */
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '400 62px ' + BZ_SERIF;
+  ctx.fillStyle = 'rgba(243,234,216,0.86)';
+  ctx.fillText(theme.sub.split('').join(' '), W / 2, H * 0.615);
+
+  ctx.font = '500 40px ' + BZ_SANS;
+  ctx.fillStyle = bzA(el.hex, 0.9);
+  ctx.fillText(theme.tail, W / 2, H * 0.662);
+
+  /* ---- 구분선 ---- */
+  const ly = H * 0.700;
+  ctx.strokeStyle = bzA(el.hex, 0.35);
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(W / 2 - 210, ly); ctx.lineTo(W / 2 - 22, ly); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W / 2 + 22, ly); ctx.lineTo(W / 2 + 210, ly); ctx.stroke();
+  ctx.save();
+  ctx.translate(W / 2, ly);
+  ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = bzA(el.hex, 0.7);
+  ctx.fillRect(-8, -8, 16, 16);
+  ctx.restore();
+
+  /* ---- 소원 한 줄 ---- */
+  if (BZ.wish) {
+    bzWrapText(ctx, '“' + BZ.wish + '”', W / 2, H * 0.745, 46, 2, 780);
+  } else {
+    ctx.font = '400 34px ' + BZ_SANS;
+    ctx.fillStyle = 'rgba(200,182,152,0.42)';
+    ctx.fillText('오늘의 마음을 담아', W / 2, H * 0.748);
+  }
+
+  /* ---- 비네트 ---- */
+  const vg = ctx.createRadialGradient(W / 2, H * 0.45, W * 0.28, W / 2, H * 0.5, W * 1.02);
+  vg.addColorStop(0, 'rgba(0,0,0,0)');
+  vg.addColorStop(1, 'rgba(0,0,0,0.55)');
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, W, H);
+
+  /* ---- 테두리 ---- */
+  const m = 56;
+  bzRound(ctx, m, m, W - m * 2, H - m * 2, 34);
+  ctx.strokeStyle = bzA(el.hex, 0.5);
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  bzRound(ctx, m + 17, m + 17, W - (m + 17) * 2, H - (m + 17) * 2, 26);
+  ctx.strokeStyle = bzA(el.hex, 0.2);
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+  [[m + 17, m + 17], [W - m - 17, m + 17], [m + 17, H - m - 17], [W - m - 17, H - m - 17]].forEach(pt => {
+    ctx.save();
+    ctx.translate(pt[0], pt[1]);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = bzA(el.hex, 0.6);
+    ctx.fillRect(-7, -7, 14, 14);
+    ctx.restore();
+  });
+
+  /* ---- 상단 표제 ---- */
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '400 40px ' + BZ_SERIF;
+  ctx.fillStyle = bzA(el.hex, 0.8);
+  ctx.fillText('天 機 符', W / 2, m + 108);
+
+  /* ---- 왼쪽 세로 주문 ---- */
+  const vtxt = ('補' + el.hanja + '氣').split('');
+  ctx.font = '400 32px ' + BZ_SERIF;
+  ctx.fillStyle = bzA(el.hex, 0.42);
+  vtxt.forEach((ch, i) => {
+    ctx.fillText(ch, m + 58, H * 0.30 + i * 48);
+  });
+
+  /* ---- 날짜 ---- */
+  const td = todayKST();
+  ctx.font = '400 30px ' + BZ_SANS;
+  ctx.fillStyle = 'rgba(210,192,162,0.5)';
+  ctx.fillText('五行補' + el.hanja + ' · ' + td.y + '.' + pad2(td.m) + '.' + pad2(td.d), W / 2, H - m - 74);
+
+  /* ---- 인장 ---- */
+  const sx = W - m - 172, sy = H - m - 250;
+  ctx.save();
+  ctx.translate(sx + 62, sy + 62);
+  ctx.rotate(-0.09);
+  bzRound(ctx, -62, -62, 124, 124, 12);
+  ctx.fillStyle = 'rgba(178,54,40,0.92)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,226,210,0.45)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(255,244,236,0.94)';
+  ctx.font = '700 48px ' + BZ_SERIF;
+  ctx.fillText('天', 0, -24);
+  ctx.fillText('機', 0, 26);
+  ctx.restore();
+}
+
+function bzWrapText(ctx, text, cx, y, size, maxLines, maxW) {
+  ctx.font = '400 ' + size + 'px ' + BZ_SANS;
+  const chars = Array.from(text);
+  const lines = [];
+  let cur = '';
+  chars.forEach(ch => {
+    const test = cur + ch;
+    if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = ch; }
+    else cur = test;
+  });
+  if (cur) lines.push(cur);
+  const use = lines.slice(0, maxLines);
+  if (lines.length > maxLines && use.length) use[use.length - 1] = use[use.length - 1].slice(0, -1) + '…';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(248,240,224,0.9)';
+  use.forEach((ln, i) => ctx.fillText(ln, cx, y + i * size * 1.45));
+}
+
+function syncBujeokAuto() {
+  if (!CH) return;
+  if (!BZ.userPicked) BZ.el = CH.yongsin;
+  const row = $('#bzElRow');
+  if (row) $$('.chip', row).forEach(c => c.classList.toggle('on', Number(c.dataset.el) === BZ.el));
+  const note = $('#bzAuto');
+  if (note) note.textContent = '사주에서 부족한 ' + EL[CH.yongsin].key + ' 기운 · 자동 선택';
+  drawBujeok();
+}
+
+function renderBujeok() {
+  const panel = $('#panel-bujeok');
+  if (!panel) return;
+  if (!BZ.userPicked && CH) BZ.el = CH.yongsin;
+  const el = EL[BZ.el] || EL[3];
+  panel.innerHTML =
+    '<div class="bujeok-wrap">' +
+      '<div class="bujeok-stage"><canvas id="bujeokCanvas" width="1080" height="1920" role="img" aria-label="맞춤 부적 배경화면 미리보기"></canvas></div>' +
+      '<div class="bujeok-controls">' +
+        '<div class="field">' +
+          '<span class="field-label">보완할 오행 <span class="opt" id="bzAuto">' + (CH ? '사주에서 부족한 ' + el.key + ' 기운 · 자동 선택' : '부족한 기운을 골라 보세요') + '</span></span>' +
+          '<div class="chip-row" id="bzElRow">' +
+            EL.map((e, i) => '<button class="chip' + (i === BZ.el ? ' on' : '') + '" type="button" data-el="' + i + '"><span class="dotc" style="background:' + e.hex + '"></span>' + e.key + ' <b>' + e.hanja + '</b></button>').join('') +
+          '</div>' +
+        '</div>' +
+        '<div class="field">' +
+          '<span class="field-label">소원 테마</span>' +
+          '<div class="chip-row" id="bzThemeRow">' +
+            BUJEOK_THEMES.map(t => '<button class="chip' + (t.key === BZ.theme ? ' on' : '') + '" type="button" data-theme="' + t.key + '">' + t.label + ' <b>' + t.hanja + '</b></button>').join('') +
+          '</div>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label class="field-label" for="bzWish">한 줄 소원 <span class="opt">선택 · 부적 가운데 새겨집니다</span></label>' +
+          '<input class="input" id="bzWish" type="text" maxlength="18" autocomplete="off" placeholder="예: 올해는 꼭 내 집 마련">' +
+        '</div>' +
+        '<div class="bujeok-actions">' +
+          '<button class="btn" id="bzSave" type="button">이미지로 저장하기</button>' +
+          '<button class="btn ghost" id="bzShare" type="button" style="flex:0 0 auto;width:auto">공유</button>' +
+        '</div>' +
+        '<p class="tools-note">1080×1920 폰 배경화면 PNG로 저장됩니다. 저장이 안 되면 이미지를 길게 눌러 ‘이미지 저장’을 선택하세요. 모든 이미지는 이 브라우저에서 만들어지고 서버로 전송되지 않습니다.</p>' +
+      '</div>' +
+    '</div>';
+
+  const elRow = $('#bzElRow');
+  if (elRow) elRow.addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    BZ.el = Number(b.dataset.el);
+    BZ.userPicked = true;
+    $$('.chip', elRow).forEach(c => c.classList.toggle('on', c === b));
+    drawBujeok();
+  });
+  const thRow = $('#bzThemeRow');
+  if (thRow) thRow.addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    BZ.theme = b.dataset.theme;
+    $$('.chip', thRow).forEach(c => c.classList.toggle('on', c === b));
+    drawBujeok();
+  });
+  const wish = $('#bzWish');
+  if (wish) {
+    wish.value = BZ.wish;
+    wish.addEventListener('input', () => { BZ.wish = wish.value.trim(); drawBujeok(); });
+  }
+  const saveBtn = $('#bzSave');
+  if (saveBtn) saveBtn.addEventListener('click', saveBujeok);
+  const shareBtn = $('#bzShare');
+  if (shareBtn) shareBtn.addEventListener('click', shareBujeok);
+
+  drawBujeok();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawBujeok());
+}
+
+function bujeokFilename() {
+  const theme = bzTheme();
+  const el = EL[BZ.el] || EL[3];
+  return '천기부적_' + theme.label.replace(/[·\/]/g, '_') + '_' + el.key + '.png';
+}
+function saveBujeok() {
+  const cv = $('#bujeokCanvas');
+  if (!cv) return;
+  try {
+    const url = cv.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = bujeokFilename();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast('부적 이미지를 저장했어요');
+  } catch (err) {
+    toast('저장이 막혔어요. 이미지를 길게 눌러 저장해 주세요');
+  }
+}
+async function shareBujeok() {
+  const cv = $('#bujeokCanvas');
+  if (!cv) return;
+  try {
+    const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+    if (blob && navigator.canShare) {
+      const file = new File([blob], bujeokFilename(), { type: 'image/png' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: '천기 부적', text: '내 맞춤 부적 — 천기사주' });
+        return;
+      }
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') return;
+  }
+  saveBujeok();
+}
+
+/* ------------------------------------------------------------
+   2. 멍타임 — 불멍 / 물멍
+   ------------------------------------------------------------ */
+const MUNG = {
+  mode: 'fire', on: false, raf: 0, last: 0, w: 0, h: 0,
+  stars: [], sparks: [], embers: [], acc: 0, fireflies: [], glints: [],
+  sound: false, ac: null, master: null, nodes: [], crackles: 0,
+  noiseBuf: null, whiteBuf: null, crackleTimer: 0,
+  timerEnd: 0, timerTick: 0
+};
+
+function mungStage() { return $('#mungStage'); }
+function mungCanvasEl() { return $('#mungCanvas'); }
+
+function sizeMung() {
+  const cv = mungCanvasEl(), stage = mungStage();
+  if (!cv || !stage) return;
+  const r = stage.getBoundingClientRect();
+  const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  MUNG.w = w; MUNG.h = h;
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!MUNG.stars.length || MUNG.starW !== w) {
+    MUNG.starW = w;
+    MUNG.stars = [];
+    for (let i = 0; i < 54; i++) {
+      MUNG.stars.push({
+        x: Math.random() * w, y: Math.random() * h * 0.55,
+        r: Math.random() * 1.2 + 0.3, a: Math.random() * 0.55 + 0.2, p: Math.random() * 6.28
+      });
+    }
+    MUNG.fireflies = [];
+    for (let i = 0; i < 14; i++) {
+      MUNG.fireflies.push({
+        x: Math.random() * w, y: h * 0.55 + Math.random() * h * 0.32,
+        r: Math.random() * 1.6 + 0.7, p: Math.random() * 6.28, sp: Math.random() * 0.6 + 0.3
+      });
+    }
+    MUNG.glints = [];
+    for (let i = 0; i < 130; i++) {
+      const dep = Math.pow(Math.random(), 1.25);
+      MUNG.glints.push({
+        x: Math.random() * w, dep: dep,
+        len: 6 + Math.random() * 26 * (0.4 + dep), sp: 4 + Math.random() * 12,
+        ph: Math.random() * 6.28, th: 0.8 + dep * 1.6
+      });
+    }
+  }
+}
+
+function startMung() {
+  if (MUNG.on) return;
+  const cv = mungCanvasEl();
+  if (!cv) return;
+  MUNG.on = true;
+  MUNG.last = 0;
+  MUNG.raf = requestAnimationFrame(mungLoop);
+}
+function stopMung() {
+  MUNG.on = false;
+  if (MUNG.raf) cancelAnimationFrame(MUNG.raf);
+  MUNG.raf = 0;
+}
+
+function mungLoop(ts) {
+  if (!MUNG.on) return;
+  const dt = MUNG.last ? Math.min(0.05, (ts - MUNG.last) / 1000) : 0.016;
+  MUNG.last = ts;
+  const t = ts / 1000;
+  if (MUNG.mode === 'fire') drawFire(dt, t);
+  else drawWater(dt, t);
+  MUNG.raf = requestAnimationFrame(mungLoop);
+}
+
+function updateSparks(dt, cx, baseY, W, H) {  MUNG.sparks.push({
+    x: cx + (Math.random() - 0.5) * W * 0.13,
+    y: baseY - Math.random() * H * 0.14,
+    vx: (Math.random() - 0.5) * W * 0.05,
+    vy: -(H * 0.09 + Math.random() * H * 0.16),
+    life: 0, max: 1.0 + Math.random() * 2.1, r: 0.9 + Math.random() * 1.6
+  });
+  if (MUNG.sparks.length > 150) MUNG.sparks.splice(0, MUNG.sparks.length - 150);
+  MUNG.sparks = MUNG.sparks.filter(s => {
+    s.life += dt;
+    s.x += (s.vx + Math.sin(s.life * 3 + s.y * 0.02) * W * 0.01) * dt;
+    s.y += s.vy * dt;
+    s.vy += H * 0.035 * dt;
+    return s.life < s.max;
+  });
+}
+
+/* 불빛 입자 스프라이트 (한 번만 캐시) */
+const FIRE_PAL = ['255,252,238', '255,238,180', '255,198,104', '255,150,52', '232,92,24', '164,44,10'];
+let FIRE_SPRITES = null;
+function fireSprites() {
+  if (FIRE_SPRITES) return FIRE_SPRITES;
+  FIRE_SPRITES = FIRE_PAL.map(rgb => {
+    const s = 72;
+    const c = document.createElement('canvas');
+    c.width = s; c.height = s;
+    const g = c.getContext('2d');
+    const rg = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    rg.addColorStop(0, 'rgba(' + rgb + ',1)');
+    rg.addColorStop(0.5, 'rgba(' + rgb + ',0.5)');
+    rg.addColorStop(0.82, 'rgba(' + rgb + ',0.12)');
+    rg.addColorStop(1, 'rgba(' + rgb + ',0)');
+    g.fillStyle = rg;
+    g.fillRect(0, 0, s, s);
+    return c;
+  });
+  return FIRE_SPRITES;
+}
+
+function drawFire(dt, t) {
+  const cv = mungCanvasEl();
+  if (!cv) return;
+  const ctx = cv.getContext('2d'), W = MUNG.w, H = MUNG.h;
+  const cx = W / 2, baseY = H * 0.80;
+
+  ctx.globalCompositeOperation = 'source-over';
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#070505');
+  bg.addColorStop(0.5, '#0b0806');
+  bg.addColorStop(1, '#050403');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  MUNG.stars.forEach(s => {
+    const a = s.a * (0.45 + 0.55 * Math.sin(t * 1.1 + s.p));
+    ctx.fillStyle = 'rgba(255,236,205,' + (a * 0.30).toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, 6.2832);
+    ctx.fill();
+  });
+
+  const gr = ctx.createLinearGradient(0, baseY - H * 0.10, 0, H);
+  gr.addColorStop(0, 'rgba(26,17,11,0)');
+  gr.addColorStop(0.6, 'rgba(20,13,9,0.9)');
+  gr.addColorStop(1, '#080605');
+  ctx.fillStyle = gr;
+  ctx.fillRect(0, baseY - H * 0.10, W, H - baseY + H * 0.10);
+
+  /* 불빛 */
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.translate(cx, baseY - H * 0.16);
+  ctx.scale(1, 0.46);
+  const R = W * 0.85;
+  const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+  halo.addColorStop(0, 'rgba(255,170,78,0.13)');
+  halo.addColorStop(0.34, 'rgba(232,108,34,0.055)');
+  halo.addColorStop(0.7, 'rgba(160,52,12,0.016)');
+  halo.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = halo;
+  ctx.beginPath();
+  ctx.arc(0, 0, R, 0, 6.2832);
+  ctx.fill();
+  ctx.restore();
+
+  /* 불꽃 — 몇 줄기 불티가 피어오르는 방식 */
+  const flick = 0.92 + 0.05 * Math.sin(t * 6.1) + 0.03 * Math.sin(t * 13.7);
+  const S = fireSprites();
+  const jets = [-0.085, -0.028, 0.03, 0.088];
+  MUNG.acc = (MUNG.acc || 0) + 95 * dt;
+  const spawnN = Math.floor(MUNG.acc);
+  MUNG.acc -= spawnN;
+  for (let i = 0; i < spawnN; i++) {
+    const j = Math.floor(Math.random() * jets.length);
+    const k = jets[j] + Math.sin(t * 0.9 + j * 1.7) * 0.012 + (Math.random() - 0.5) * 0.016;
+    const scale = 1 - Math.abs(k) * 3.0;
+    MUNG.embers.push({
+      x: cx + k * W + (Math.random() - 0.5) * W * 0.016,
+      y: baseY - Math.random() * H * 0.03,
+      vx: (Math.random() - 0.5) * W * 0.03,
+      vy: -H * (0.42 + Math.random() * 0.30) * scale * flick,
+      age: 0,
+      max: (0.5 + Math.random() * 0.55) * (0.72 + scale * 0.5),
+      r: H * (0.012 + Math.random() * 0.017) * (0.55 + scale * 0.65),
+      wob: Math.random() * 6.28
+    });
+  }
+  if (MUNG.embers.length > 210) MUNG.embers.splice(0, MUNG.embers.length - 210);
+
+  ctx.globalCompositeOperation = 'lighter';
+  MUNG.embers = MUNG.embers.filter(p => {
+    p.age += dt;
+    const k = p.age / p.max;
+    if (k >= 1) return false;
+    p.x += (p.vx + Math.sin(p.age * 4.2 + p.wob) * W * 0.05 * (0.35 + k)) * dt;
+    p.y += p.vy * dt;
+    p.vy *= (1 - 0.5 * dt);
+    p.r += p.r * 1.25 * dt;
+    const idx = Math.min(S.length - 1, Math.floor(k * S.length));
+    const a = Math.pow(1 - k, 1.35) * 0.22 * (0.88 + 0.12 * Math.sin(t * 9 + p.wob));
+    ctx.globalAlpha = Math.max(0, a);
+    const rx = p.r, ry = p.r * 1.5;
+    ctx.drawImage(S[idx], p.x - rx, p.y - ry, rx * 2, ry * 2);
+    return true;
+  });
+  ctx.globalAlpha = 1;
+
+  /* 불꽃 혀 — 휘어 오르는 불길 */
+  const tongues = [
+    { k: -0.125, h: 0.26, w: 0.026, tip: -0.04, ph: 0.4 },
+    { k: -0.060, h: 0.40, w: 0.042, tip: 0.025, ph: 1.7 },
+    { k: 0.004, h: 0.52, w: 0.050, tip: 0.00, ph: 3.1 },
+    { k: 0.068, h: 0.38, w: 0.040, tip: -0.03, ph: 4.4 },
+    { k: 0.124, h: 0.24, w: 0.024, tip: 0.04, ph: 5.6 }
+  ];
+  tongues.forEach(tg => {
+    const h = H * tg.h * flick * (0.9 + 0.1 * Math.sin(t * 4.1 + tg.ph));
+    const w = W * tg.w * (0.92 + 0.08 * Math.sin(t * 3.3 + tg.ph));
+    const bx = cx + tg.k * W + Math.sin(t * 1.7 + tg.ph) * W * 0.006;
+    const tipX = bx + tg.tip * W + Math.sin(t * 2.9 + tg.ph) * W * 0.012;
+    const tipY = baseY - h;
+    const grad = ctx.createLinearGradient(0, baseY, 0, tipY);
+    grad.addColorStop(0, 'rgba(255,252,235,0.82)');
+    grad.addColorStop(0.24, 'rgba(255,214,120,0.60)');
+    grad.addColorStop(0.58, 'rgba(250,140,44,0.36)');
+    grad.addColorStop(0.85, 'rgba(196,56,14,0.11)');
+    grad.addColorStop(1, 'rgba(150,30,6,0)');
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,140,45,0.45)';
+    ctx.shadowBlur = Math.max(10, H * 0.045);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(bx - w, baseY);
+    ctx.bezierCurveTo(bx - w * 1.25, baseY - h * 0.42, tipX - w * 0.42, baseY - h * 0.78, tipX, tipY);
+    ctx.bezierCurveTo(tipX + w * 0.52, baseY - h * 0.70, bx + w * 1.05, baseY - h * 0.38, bx + w, baseY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  });
+
+  /* 속불 */
+  const ch2 = H * 0.23 * flick, cw2 = W * 0.022;
+  const cg2 = ctx.createLinearGradient(0, baseY, 0, baseY - ch2);
+  cg2.addColorStop(0, 'rgba(255,255,248,0.8)');
+  cg2.addColorStop(0.45, 'rgba(255,240,180,0.4)');
+  cg2.addColorStop(1, 'rgba(255,210,110,0)');
+  ctx.fillStyle = cg2;
+  ctx.beginPath();
+  ctx.moveTo(cx - cw2, baseY);
+  ctx.bezierCurveTo(cx - cw2 * 1.2, baseY - ch2 * 0.45, cx - cw2 * 0.3, baseY - ch2 * 0.8, cx, baseY - ch2);
+  ctx.bezierCurveTo(cx + cw2 * 0.3, baseY - ch2 * 0.8, cx + cw2 * 1.2, baseY - ch2 * 0.45, cx + cw2, baseY);
+  ctx.closePath();
+  ctx.fill();
+
+  /* 바닥 불빛 */
+  const fc = ctx.createRadialGradient(cx, baseY, 2, cx, baseY, W * 0.16);
+  fc.addColorStop(0, 'rgba(255,206,126,0.26)');
+  fc.addColorStop(1, 'rgba(255,140,40,0)');
+  ctx.fillStyle = fc;
+  ctx.beginPath();
+  ctx.ellipse(cx, baseY, W * 0.16, H * 0.028, 0, 0, 6.2832);
+  ctx.fill();
+
+  /* 장작 (불꽃 앞에 놓아 밝은 바닥을 가린다) */
+  ctx.globalCompositeOperation = 'source-over';
+  const logW = Math.max(11, H * 0.040), logL = W * 0.15;
+  ctx.save();
+  ctx.translate(cx, baseY + H * 0.012);
+  ctx.lineCap = 'round';
+  [[0.32, '#2a190c'], [-0.26, '#221507'], [0.04, '#1a1007']].forEach(row => {
+    ctx.save();
+    ctx.rotate(row[0]);
+    ctx.strokeStyle = row[1];
+    ctx.lineWidth = logW;
+    ctx.beginPath();
+    ctx.moveTo(-logL, 0);
+    ctx.lineTo(logL, 0);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,150,60,0.28)';
+    ctx.lineWidth = Math.max(2, logW * 0.14);
+    ctx.beginPath();
+    ctx.moveTo(-logL + 6, -logW * 0.34);
+    ctx.lineTo(logL - 6, -logW * 0.34);
+    ctx.stroke();
+    ctx.restore();
+  });
+  ctx.restore();
+  ctx.globalCompositeOperation = 'lighter';
+
+  /* 불티 */
+  updateSparks(dt, cx, baseY, W, H);
+  MUNG.sparks.forEach(s => {
+    const a = Math.max(0, 1 - s.life / s.max);
+    ctx.fillStyle = 'rgba(255,' + (150 + Math.round(70 * a)) + ',70,' + (a * 0.85).toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r * (0.5 + a * 0.6), 0, 6.2832);
+    ctx.fill();
+  });
+
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+function drawWater(dt, t) {
+  const cv = mungCanvasEl();
+  if (!cv) return;
+  const ctx = cv.getContext('2d'), W = MUNG.w, H = MUNG.h;
+  const hy = H * 0.52;
+
+  ctx.globalCompositeOperation = 'source-over';
+  const sky = ctx.createLinearGradient(0, 0, 0, hy);
+  sky.addColorStop(0, '#03060d');
+  sky.addColorStop(0.6, '#071223');
+  sky.addColorStop(1, '#0b1e33');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, hy);
+
+  MUNG.stars.forEach(s => {
+    const a = s.a * (0.4 + 0.6 * Math.sin(t * 0.9 + s.p));
+    ctx.fillStyle = 'rgba(220,236,255,' + (a * 0.5).toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.arc(s.x, s.y * 0.9, s.r, 0, 6.2832);
+    ctx.fill();
+  });
+
+  const mx = W * 0.67, my = H * 0.245, mr = Math.max(24, H * 0.072);
+  ctx.globalCompositeOperation = 'lighter';
+  const mg = ctx.createRadialGradient(mx, my, mr * 0.4, mx, my, mr * 5);
+  mg.addColorStop(0, 'rgba(198,222,255,0.28)');
+  mg.addColorStop(0.35, 'rgba(150,190,240,0.10)');
+  mg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = mg;
+  ctx.beginPath();
+  ctx.arc(mx, my, mr * 5, 0, 6.2832);
+  ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#eef4ff';
+  ctx.beginPath();
+  ctx.arc(mx, my, mr, 0, 6.2832);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(196,212,236,0.45)';
+  ctx.beginPath();
+  ctx.arc(mx - mr * 0.3, my - mr * 0.18, mr * 0.24, 0, 6.2832);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(mx + mr * 0.26, my + mr * 0.3, mr * 0.15, 0, 6.2832);
+  ctx.fill();
+
+  /* 산 */
+  ctx.fillStyle = '#050b14';
+  ctx.beginPath();
+  ctx.moveTo(-10, hy + 2);
+  ctx.lineTo(W * 0.05, hy - H * 0.10);
+  ctx.lineTo(W * 0.16, hy - H * 0.03);
+  ctx.lineTo(W * 0.26, hy - H * 0.125);
+  ctx.lineTo(W * 0.38, hy - H * 0.04);
+  ctx.lineTo(W * 0.48, hy - H * 0.08);
+  ctx.lineTo(W * 0.58, hy - H * 0.02);
+  ctx.lineTo(W * 0.70, hy - H * 0.07);
+  ctx.lineTo(W * 0.82, hy - H * 0.015);
+  ctx.lineTo(W * 0.92, hy - H * 0.055);
+  ctx.lineTo(W + 10, hy - H * 0.012);
+  ctx.lineTo(W + 10, hy + 4);
+  ctx.closePath();
+  ctx.fill();
+
+  /* 수면 */
+  const wg = ctx.createLinearGradient(0, hy, 0, H);
+  wg.addColorStop(0, '#0a1b2e');
+  wg.addColorStop(0.5, '#061020');
+  wg.addColorStop(1, '#03070e');
+  ctx.fillStyle = wg;
+  ctx.fillRect(0, hy, W, H - hy);
+
+  /* 물결 */
+  const rows = 20;
+  for (let i = 0; i < rows; i++) {
+    const p = i / (rows - 1);
+    const y = hy + Math.pow(p, 1.5) * (H - hy);
+    const amp = 0.6 + p * 3.2;
+    const freq = 0.008 + p * 0.018 + (i % 3) * 0.0025;
+    ctx.strokeStyle = 'rgba(140,180,235,' + (0.05 + (1 - p) * 0.07).toFixed(3) + ')';
+    ctx.lineWidth = 0.7 + p * 1.6;
+    ctx.beginPath();
+    for (let x = 0; x <= W + 12; x += 8) {
+      const yy = y + Math.sin(x * freq + t * (0.55 + p * 1.1) + i * 1.7) * amp * (0.5 + 0.5 * Math.sin(t * 0.45 + i * 0.8));
+      if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+    }
+    ctx.stroke();
+  }
+
+  /* 잔물결 반짝임 */
+  if (MUNG.glints) MUNG.glints.forEach(g => {
+    const y = hy + g.dep * (H - hy);
+    const x = ((g.x + t * g.sp) % (W + 80)) - 40;
+    const a = (0.05 + 0.13 * Math.abs(Math.sin(t * 0.8 + g.ph))) * (1 - g.dep * 0.45);
+    ctx.strokeStyle = 'rgba(168,205,255,' + a.toFixed(3) + ')';
+    ctx.lineWidth = g.th;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + g.len, y);
+    ctx.stroke();
+  });
+
+  /* 수면 위 안개 */
+  const mist = ctx.createLinearGradient(0, hy - H * 0.02, 0, hy + H * 0.10);
+  mist.addColorStop(0, 'rgba(120,165,225,0)');
+  mist.addColorStop(0.4, 'rgba(120,165,225,0.07)');
+  mist.addColorStop(1, 'rgba(120,165,225,0)');
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = mist;
+  ctx.fillRect(0, hy - H * 0.02, W, H * 0.12);
+
+  /* 달빛 반사 */
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 26; i++) {
+    const p = i / 26;
+    const y = hy + Math.pow(p, 1.35) * (H - hy) * 0.95;
+    const wob = Math.sin(t * 1.05 + i * 1.7) * mr * 0.55;
+    const wv = Math.max(10, mr * (1.7 - p * 0.9) * (0.38 + 0.62 * Math.abs(Math.sin(t * 0.9 + i))));
+    const rg2 = ctx.createRadialGradient(mx + wob, y, 0, mx + wob, y, wv);
+    rg2.addColorStop(0, 'rgba(214,234,255,' + (0.30 * (1 - p)).toFixed(3) + ')');
+    rg2.addColorStop(1, 'rgba(120,170,240,0)');
+    ctx.fillStyle = rg2;
+    ctx.beginPath();
+    ctx.ellipse(mx + wob, y, wv, 1.8 + p * 3.4, 0, 0, 6.2832);
+    ctx.fill();
+  }
+  /* 수평선 빛 */
+  const hz = ctx.createLinearGradient(0, hy - H * 0.05, 0, hy + H * 0.05);
+  hz.addColorStop(0, 'rgba(120,170,230,0)');
+  hz.addColorStop(0.5, 'rgba(130,180,240,0.16)');
+  hz.addColorStop(1, 'rgba(120,170,230,0)');
+  ctx.fillStyle = hz;
+  ctx.fillRect(0, hy - H * 0.05, W, H * 0.10);
+
+  /* 물빛 반딧불 */
+  MUNG.fireflies.forEach(f => {
+    const xx = f.x + Math.sin(t * f.sp + f.p) * 22;
+    const yy = f.y + Math.cos(t * f.sp * 0.8 + f.p) * 10;
+    const a = 0.22 + 0.22 * Math.sin(t * 1.6 + f.p);
+    ctx.fillStyle = 'rgba(190,220,255,' + Math.max(0, a).toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.arc(xx, yy, f.r, 0, 6.2832);
+    ctx.fill();
+  });
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+/* ---------- 소리 (Web Audio 합성) ---------- */
+function ensureAudio() {
+  if (MUNG.ac) return MUNG.ac;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  try { MUNG.ac = new AC(); } catch (err) { return null; }
+  const ac = MUNG.ac;
+  const sr = ac.sampleRate, len = Math.floor(sr * 4);
+
+  const brown = ac.createBuffer(1, len, sr);
+  const bd = brown.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < len; i++) {
+    const w = Math.random() * 2 - 1;
+    last = (last + 0.02 * w) / 1.02;
+    bd[i] = last * 3.2;
+  }
+  MUNG.noiseBuf = brown;
+
+  const white = ac.createBuffer(1, len, sr);
+  const wd = white.getChannelData(0);
+  for (let i = 0; i < len; i++) wd[i] = (Math.random() * 2 - 1) * 0.6;
+  MUNG.whiteBuf = white;
+
+  MUNG.master = ac.createGain();
+  MUNG.master.gain.value = 0;
+  MUNG.master.connect(ac.destination);
+  return ac;
+}
+
+function crackle() {
+  const ac = MUNG.ac;
+  if (!ac || !MUNG.whiteBuf) return;
+  const src = ac.createBufferSource();
+  src.buffer = MUNG.whiteBuf;
+  const bp = ac.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.value = 1100 + Math.random() * 2400;
+  bp.Q.value = 1.4;
+  const g = ac.createGain();
+  const t0 = ac.currentTime;
+  const dur = 0.03 + Math.random() * 0.08;
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(0.22 + Math.random() * 0.4, t0 + 0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(bp);
+  bp.connect(g);
+  g.connect(MUNG.master);
+  src.start(t0);
+  src.stop(t0 + dur + 0.03);
+}
+
+function bubble() {
+  const ac = MUNG.ac;
+  if (!ac) return;
+  const o = ac.createOscillator();
+  o.type = 'sine';
+  const g = ac.createGain();
+  const t0 = ac.currentTime;
+  const f = 280 + Math.random() * 520;
+  o.frequency.setValueAtTime(f, t0);
+  o.frequency.exponentialRampToValueAtTime(f * 1.9, t0 + 0.18);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(0.05, t0 + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+  o.connect(g);
+  g.connect(MUNG.master);
+  o.start(t0);
+  o.stop(t0 + 0.26);
+}
+
+function stopMungNodes() {
+  if (MUNG.crackleTimer) { clearInterval(MUNG.crackleTimer); MUNG.crackleTimer = 0; }
+  MUNG.nodes.forEach(n => {
+    try { if (n.stop) n.stop(); } catch (err) {}
+    try { n.disconnect(); } catch (err) {}
+  });
+  MUNG.nodes = [];
+}
+
+function buildMungSound() {
+  const ac = ensureAudio();
+  if (!ac || !MUNG.master) return false;
+  stopMungNodes();
+  if (ac.state === 'suspended') { try { ac.resume(); } catch (err) {} }
+
+  const src = ac.createBufferSource();
+  src.buffer = MUNG.noiseBuf;
+  src.loop = true;
+
+  if (MUNG.mode === 'fire') {
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 430;
+    const g = ac.createGain();
+    g.gain.value = 0.5;
+    src.connect(lp);
+    lp.connect(g);
+    g.connect(MUNG.master);
+    src.start();
+    MUNG.nodes.push(src, lp, g);
+    MUNG.crackleTimer = setInterval(() => {
+      if (!MUNG.sound || MUNG.mode !== 'fire') return;
+      if (Math.random() < 0.75) crackle();
+    }, 105);
+  } else {
+    const lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 620;
+    const g = ac.createGain();
+    g.gain.value = 0.34;
+    const lfo = ac.createOscillator();
+    lfo.frequency.value = 0.09;
+    const lfoGain = ac.createGain();
+    lfoGain.gain.value = 210;
+    lfo.connect(lfoGain);
+    lfoGain.connect(lp.frequency);
+    lfo.start();
+    src.connect(lp);
+    lp.connect(g);
+    g.connect(MUNG.master);
+    src.start();
+    MUNG.nodes.push(src, lp, g, lfo, lfoGain);
+    MUNG.crackleTimer = setInterval(() => {
+      if (!MUNG.sound || MUNG.mode !== 'water') return;
+      if (Math.random() < 0.5) bubble();
+    }, 430);
+  }
+  return true;
+}
+
+function updateSoundBtn() {
+  const b = $('#mungSound');
+  if (!b) return;
+  b.classList.toggle('on', MUNG.sound);
+  const label = b.querySelector('b');
+  if (label) label.textContent = MUNG.sound ? '소리 끄기' : '소리 켜기';
+  const ic = b.querySelector('span');
+  if (ic) ic.textContent = MUNG.sound ? '🔈' : '🔊';
+}
+
+async function toggleMungSound(force) {
+  const want = typeof force === 'boolean' ? force : !MUNG.sound;
+  if (!want) {
+    MUNG.sound = false;
+    const ac = MUNG.ac;
+    if (ac && MUNG.master) {
+      try {
+        MUNG.master.gain.cancelScheduledValues(ac.currentTime);
+        MUNG.master.gain.setValueAtTime(MUNG.master.gain.value, ac.currentTime);
+        MUNG.master.gain.linearRampToValueAtTime(0.0001, ac.currentTime + 0.7);
+      } catch (err) {}
+      setTimeout(() => { if (!MUNG.sound) stopMungNodes(); }, 800);
+    }
+    updateSoundBtn();
+    return;
+  }
+  const ac = ensureAudio();
+  if (!ac) { toast('이 브라우저에서는 소리를 낼 수 없어요'); return; }
+  if (ac.state === 'suspended') { try { await ac.resume(); } catch (err) {} }
+  if (!buildMungSound()) { toast('소리를 켤 수 없어요'); return; }
+  MUNG.sound = true;
+  try {
+    MUNG.master.gain.cancelScheduledValues(ac.currentTime);
+    MUNG.master.gain.setValueAtTime(Math.max(0.0001, MUNG.master.gain.value), ac.currentTime);
+    MUNG.master.gain.linearRampToValueAtTime(0.5, ac.currentTime + 1.2);
+  } catch (err) {}
+  updateSoundBtn();
+}
+
+/* ---------- 타이머 · 소원등 ---------- */
+function mungTick() {
+  const el = $('#mungTimer');
+  if (!el) return;
+  const left = Math.max(0, MUNG.timerEnd - Date.now());
+  const s = Math.ceil(left / 1000);
+  el.textContent = pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+  if (left <= 0) {
+    clearInterval(MUNG.timerTick);
+    MUNG.timerTick = 0;
+    el.classList.remove('on');
+    el.textContent = '쉼 완료';
+    toast('멍 때리기 끝 — 잘 쉬었나요?');
+  }
+}
+function mungSetTimer(min) {
+  clearInterval(MUNG.timerTick);
+  MUNG.timerEnd = Date.now() + min * 60000;
+  const el = $('#mungTimer');
+  if (el) el.classList.add('on');
+  mungTick();
+  MUNG.timerTick = setInterval(mungTick, 500);
+  $$('.mung-timers .chip[data-min]').forEach(c => c.classList.toggle('on', Number(c.dataset.min) === min));
+  toast(min + '분 타이머를 시작했어요');
+}
+function mungStopTimer() {
+  clearInterval(MUNG.timerTick);
+  MUNG.timerTick = 0;
+  const el = $('#mungTimer');
+  if (el) { el.classList.remove('on'); el.textContent = '타이머'; }
+  $$('.mung-timers .chip[data-min]').forEach(c => c.classList.remove('on'));
+}
+
+function mungWish(text) {
+  const wrap = $('#mungWishes');
+  if (!wrap) return;
+  const t = String(text || '').trim();
+  if (!t) { toast('소원을 한 줄 적어 주세요'); return; }
+  while (wrap.children.length >= 5) wrap.removeChild(wrap.firstElementChild);
+  const el = document.createElement('div');
+  el.className = 'wish';
+  el.textContent = t;
+  const h = wrap.clientHeight || 420;
+  el.style.left = (16 + Math.random() * 60).toFixed(1) + '%';
+  el.style.setProperty('--dy', '-' + Math.round(h * 0.9) + 'px');
+  el.style.setProperty('--dx', (Math.random() * 40 - 20).toFixed(0) + 'px');
+  el.style.setProperty('--dur', (10 + Math.random() * 5).toFixed(1) + 's');
+  wrap.appendChild(el);
+  el.addEventListener('animationend', () => { if (el.parentNode) el.parentNode.removeChild(el); });
+}
+
+/* ---------- 모드 · 초기화 ---------- */
+function setMungMode(mode) {
+  const next = mode === 'water' ? 'water' : 'fire';
+  if (MUNG.mode === next) return;
+  MUNG.mode = next;
+  MUNG.sparks = [];
+  MUNG.embers = [];
+  MUNG.acc = 0;
+  const stage = mungStage();
+  if (stage) stage.dataset.mode = next;
+  const cv = mungCanvasEl();
+  if (cv) cv.setAttribute('aria-label', next === 'fire' ? '불멍 모닥불 애니메이션' : '물멍 밤바다 애니메이션');
+  if (MUNG.sound) { buildMungSound(); }
+  if (MUNG.on) { MUNG.last = 0; }
+  else startMung();
+}
+
+function renderMung() {
+  const panel = $('#panel-mung');
+  if (!panel) return;
+  panel.innerHTML =
+    '<div class="mung-stage" id="mungStage" data-mode="' + MUNG.mode + '">' +
+      '<canvas id="mungCanvas" aria-label="멍타임 애니메이션"></canvas>' +
+      '<div class="mung-wishes" id="mungWishes" aria-hidden="true"></div>' +
+      '<div class="mung-top">' +
+        '<div class="seg mung-modes" role="radiogroup" aria-label="멍타임 모드">' +
+          '<label><input type="radio" name="mungMode" value="fire"' + (MUNG.mode === 'fire' ? ' checked' : '') + '><span>🔥 불멍</span></label>' +
+          '<label><input type="radio" name="mungMode" value="water"' + (MUNG.mode === 'water' ? ' checked' : '') + '><span>🌊 물멍</span></label>' +
+        '</div>' +
+        '<span class="mung-timer-chip" id="mungTimer">타이머</span>' +
+      '</div>' +
+      '<div class="mung-bottom">' +
+        '<button class="mung-sound" id="mungSound" type="button"><span aria-hidden="true">🔊</span><b>소리 켜기</b></button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="mung-controls">' +
+      '<form id="mungWishForm" class="mung-wish-form">' +
+        '<label class="sr" for="mungWish">소원 한 줄</label>' +
+        '<input class="input" id="mungWish" type="text" maxlength="24" autocomplete="off" placeholder="소원을 한 줄 적어 띄워 보세요 (예: 가족 모두 건강하기를)">' +
+        '<button class="btn" type="submit">소원 띄우기</button>' +
+      '</form>' +
+      '<div class="mung-timers">' +
+        '<span class="mt-label">타이머</span>' +
+        '<button class="chip" type="button" data-min="3">3분</button>' +
+        '<button class="chip" type="button" data-min="5">5분</button>' +
+        '<button class="chip" type="button" data-min="10">10분</button>' +
+        '<button class="chip" type="button" id="mungTimerStop">정지</button>' +
+      '</div>' +
+      '<p class="tools-note">불꽃과 물결, 소리는 모두 이 브라우저에서 직접 그려지고 합성됩니다. 외부 오디오 파일을 쓰지 않으며, 소리는 ‘소리 켜기’를 눌렀을 때만 재생됩니다.</p>' +
+    '</div>';
+
+  $$('input[name="mungMode"]').forEach(r => r.addEventListener('change', () => { if (r.checked) setMungMode(r.value); }));
+  const sb = $('#mungSound');
+  if (sb) sb.addEventListener('click', () => toggleMungSound());
+  const form = $('#mungWishForm');
+  if (form) form.addEventListener('submit', e => {
+    e.preventDefault();
+    const inp = $('#mungWish');
+    mungWish(inp ? inp.value : '');
+    if (inp) inp.value = '';
+  });
+  $$('.mung-timers .chip[data-min]').forEach(b => b.addEventListener('click', () => mungSetTimer(Number(b.dataset.min))));
+  const stop = $('#mungTimerStop');
+  if (stop) stop.addEventListener('click', mungStopTimer);
+  updateSoundBtn();
+
+  sizeMung();
+  if (isMungVisible()) startMung();
+}
+
+function isMungVisible() {
+  const p = $('#panel-mung');
+  if (!p || p.hidden) return false;
+  if (document.hidden) return false;
+  const st = mungStage();
+  if (!st) return false;
+  const r = st.getBoundingClientRect();
+  return r.bottom > 0 && r.top < (window.innerHeight || 0);
+}
+
+/* ---------- 도구 탭 ---------- */
+function switchTool(name, user) {
+  $$('.tools-tabs .tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.ttab === name)));
+  ['bujeok', 'mung'].forEach(k => {
+    const p = $('#panel-' + k);
+    if (p) p.hidden = k !== name;
+  });
+  if (name === 'mung') {
+    sizeMung();
+    if (isMungVisible()) startMung(); else stopMung();
+  } else {
+    stopMung();
+    toggleMungSound(false);
+  }
+  if (user) {
+    const tabs = $('.tools-tabs');
+    const active = $('.tools-tabs .tab[aria-selected="true"]');
+    if (tabs && active && tabs.scrollWidth > tabs.clientWidth) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }
+}
+
+function initTools() {
+  renderBujeok();
+  renderMung();
+  $$('.tools-tabs .tab').forEach(b => b.addEventListener('click', () => switchTool(b.dataset.ttab, true)));
+
+  let rt = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      sizeMung();
+      if (isMungVisible()) startMung(); else stopMung();
+    }, 200);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { stopMung(); toggleMungSound(false); }
+    else if (isMungVisible()) startMung();
+  });
+  window.addEventListener('scroll', () => {
+    if (!MUNG.on && isMungVisible()) startMung();
+    else if (MUNG.on && !isMungVisible()) {
+      stopMung();
+      if (MUNG.sound) toggleMungSound(false);
+    }
+  }, { passive: true });
+  if (typeof IntersectionObserver === 'function') {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting && !document.hidden) startMung();
+        else { stopMung(); if (MUNG.sound) toggleMungSound(false); }
+      });
+    }, { threshold: 0.12 });
+    const st = mungStage();
+    if (st) io.observe(st);
+    const p = $('#panel-mung');
+    if (p) {
+      const mo = new MutationObserver(() => {
+        if (p.hidden) stopMung();
+        else { sizeMung(); if (isMungVisible()) startMung(); }
+      });
+      mo.observe(p, { attributes: true, attributeFilter: ['hidden'] });
+    }
+  }
 }
 /* ============================================================
    천기 사주 — 폼·이벤트·시작
@@ -2604,14 +4021,14 @@ async function copyText(text, msg) {
 
 /* ---------- 탭 ---------- */
 function switchTab(name, user) {
-  $$('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  $$('#tabsMain .tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
   ['today', 'saju', 'year', 'love', 'tarot'].forEach(k => {
     const p = $('#panel-' + k);
     if (p) p.hidden = k !== name;
   });
-  const tabs = $('.tabs');
+  const tabs = $('#tabsMain');
   if (tabs) {
-    const active = $('.tab[aria-selected="true"]');
+    const active = $('#tabsMain .tab[aria-selected="true"]');
     if (user) {
       const head = $('.result-head');
       let docTop = 0;
@@ -2647,6 +4064,7 @@ function buildShareUrl() {
     u.searchParams.set('pd', `${b.y}-${pad2(b.m)}-${pad2(b.d)}`);
     if (b.cal === 'lunar') u.searchParams.set('plp', b.leap ? '1' : '0');
     if (b.time != null) u.searchParams.set('pt', b.time);
+    u.searchParams.set('pr', COMP.rel || COMP_REL);
   }
   return u.toString();
 }
@@ -2704,7 +4122,7 @@ function initMainForm() {
   });
 }
 
-function runSaju(input, partnerInput) {
+function runSaju(input, partnerInput, rel) {
   $('#loadingBox').hidden = false;
   $('#result').hidden = true;
   setTimeout(() => {
@@ -2713,6 +4131,7 @@ function runSaju(input, partnerInput) {
     catch (err) { ch = { error: '계산 중 문제가 생겼습니다. 입력값을 확인해 주세요.' }; }
     $('#loadingBox').hidden = true;
     if (ch.error) { toast(ch.error); return; }
+    if (rel) COMP_REL = relType(rel).key;
     renderAll(ch);
     $('#result').hidden = false;
     const y = $('#result').getBoundingClientRect().top + window.scrollY - 70;
@@ -2722,7 +4141,7 @@ function runSaju(input, partnerInput) {
       try {
         const bch = buildChart(partnerInput);
         if (bch && !bch.error) {
-          PARTNER = bch; COMP = compatibility(CH, bch);
+          PARTNER = bch; COMP = compatibility(CH, bch, COMP_REL);
           renderLove(); switchTab('love');
         }
       } catch (e) {}
@@ -2764,7 +4183,7 @@ function initPartnerForm() {
     let bch;
     try { bch = buildChart(input); } catch (err) { toast('계산 중 문제가 생겼습니다'); return; }
     if (bch.error) { toast(bch.error); return; }
-    PARTNER = bch; COMP = compatibility(CH, bch);
+    PARTNER = bch; COMP = compatibility(CH, bch, COMP_REL);
     renderLove();
     const el = $('#panel-love');
     if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
@@ -2797,7 +4216,7 @@ function readParams() {
       };
     }
   }
-  return { person, partner };
+  return { person, partner, rel: p.get('pr') || 'love' };
 }
 function applyParams() {
   const parsed = readParams();
@@ -2841,8 +4260,9 @@ function closeModal(m) {
 document.addEventListener('DOMContentLoaded', () => {
   initMainForm();
   fillDays($('#fDay'), 1990, 6, 'solar', false, 7);
+  if (typeof initTools === 'function') initTools();
 
-  $$('.tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab, true)));
+  $$('#tabsMain .tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab, true)));
   $('#btnCopy').addEventListener('click', () => copyText(shareText(CH, TODAY), '사주 결과를 복사했어요'));
   $('#btnShare').addEventListener('click', doShare);
   $('#btnReset').addEventListener('click', () => {
@@ -2858,7 +4278,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const p = applyParams();
-  if (p) setTimeout(() => runSaju(p.person, p.partner), 60);
+  if (p) setTimeout(() => runSaju(p.person, p.partner, p.rel), 60);
 });
 
 </script>
