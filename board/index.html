@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>진행 현황 보드</title>
+
+<!-- 모바일 웹앱 / 홈 화면 추가 -->
+<meta name="theme-color" content="#1f3d33">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="진행 보드">
+<meta name="application-name" content="진행 보드">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<!-- 검색 노출 방지(링크 아는 사람만) -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --card: #ffffff;
+    --ink: #18181b;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #1f3d33;
+    --accent-soft: #e8f1ee;
+    --done: #15803d;
+    --done-bg: #dcfce7;
+    --doing: #b45309;
+    --doing-bg: #fef3c7;
+    --wait: #4b5563;
+    --wait-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111315;
+      --card: #1b1e22;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
+      --line: #2d3239;
+      --accent: #34d399;
+      --accent-soft: #132a23;
+      --done: #4ade80;
+      --done-bg: #143321;
+      --doing: #fbbf24;
+      --doing-bg: #36270c;
+      --wait: #9ca3af;
+      --wait-bg: #262a30;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .updated { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .sum-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    cursor: pointer;
+    transition: transform .12s ease, border-color .12s ease;
+  }
+  .sum-card:active { transform: scale(0.98); }
+  .sum-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .sum-emoji { font-size: 18px; }
+  .sum-pct { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .sum-name { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .bar-bg {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width .25s ease;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .grid { grid-template-columns: repeat(3, 1fr); align-items: start; }
+  }
+
+  .proj {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    scroll-margin-top: 14px;
+  }
+  .proj-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .proj-title { font-size: 17px; font-weight: 800; margin: 0; }
+  .proj-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge.doing { background: var(--doing-bg); color: var(--doing); }
+  .badge.done { background: var(--done-bg); color: var(--done); }
+  .badge.wait { background: var(--wait-bg); color: var(--wait); }
+
+  .now-box {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .now-box strong { display: block; font-size: 11px; color: var(--accent); margin-bottom: 2px; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .step:active { background: var(--bg); }
+  .step-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step[data-state="done"] .step-dot { background: var(--done-bg); color: var(--done); }
+  .step[data-state="doing"] .step-dot { background: var(--doing-bg); color: var(--doing); }
+  .step[data-state="wait"] .step-dot { background: var(--wait-bg); color: var(--wait); }
+  .step-title { font-size: 13.5px; font-weight: 600; }
+  .step[data-state="done"] .step-title { text-decoration: line-through; opacity: .68; }
+  .step-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .link-pill {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+
+  .memo-wrap { margin-top: 12px; }
+  .memo-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; display: block; }
+  .memo {
+    width: 100%;
+    min-height: 54px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 13px;
+    resize: vertical;
+  }
+
+  .actions {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    flex: 1 1 180px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 14px;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .btn.sec {
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .foot {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>📋 진행 현황 보드</h1>
+    </div>
+    <div class="updated">2026-12-03 23:45 기준 · 탭해서 상태 변경</div>
+  </header>
+
+  <section class="summary-row" id="summary"></section>
+
+  <section class="grid" id="grid"></section>
+
+  <div class="actions">
+    <a class="btn" href="https://oouuu2-dot.github.io/ai-team-room/work/">🗂️ 두리작업실 열기</a>
+  </div>
+
+  <div class="foot">
+    체크와 메모는 이 브라우저에만 저장됩니다.<br>
+    홈 화면에 추가하면 앱처럼 바로 열 수 있어요.
+  </div>
+</div>
+
+<script>
+const PROJECTS = [
+  {
+    id: "ebook",
+    emoji: "📘",
+    name: "크몽 전자책",
+    sub: "자체 PDF · 후기 사은품 · 제작대행",
+    badge: { text: "v2 수정 중", cls: "doing" },
+    now: "자체 PDF v2(AI 표기 제거·반말 톤·그래프) 완성 후 재신청 준비 중 · 사은품 1단계는 배포 완료",
+    steps: [
+      { id: "eb1", title: "자체 PDF v1 조판 & 빨간펜 6건 반영", desc: "25쪽 초안·타 판매자 비교 완료", def: "done" },
+      { id: "eb2", title: "후기 사은품 '스토어진단' 1단계 배포", desc: "검색광고 API(2단계)는 제외하기로 확정", def: "done" },
+      { id: "eb3", title: "자체 PDF v2 완성·검수", desc: "AI 표기 제거, 통계 그래프, 빈 표기 채우기", def: "doing" },
+      { id: "eb4", title: "크몽 심사 재제출", desc: "전자책 v2 업로드 및 승인 신청", def: "wait" },
+      { id: "eb5", title: "제작대행 상세페이지 마무리", desc: "상호명·가격 확정 및 클로드 이미지 피드백", def: "wait" }
+    ]
+  },
+  {
+    id: "saju",
+    emoji: "🔮",
+    name: "천기사주 웹앱",
+    sub: "웹 수익화(애드센스) · 추후 앱 출시",
+    badge: { text: "심사 대기", cls: "doing" },
+    now: "염현주 님 개인 애드센스 검토 요청 완료! 매일 오전 10:30 자동 확인 중 (보통 며칠~2주)",
+    link: { label: "🌐 사주 사이트 열기", url: "https://oouuu2-dot.github.io/" },
+    steps: [
+      { id: "sj1", title: "사주 웹앱 제작 & 루트 주소 배포", desc: "oouuu2-dot.github.io 공개 완료", def: "done" },
+      { id: "sj2", title: "SEO·정책 문서 세팅", desc: "robots.txt·sitemap·개인정보처리방침 적용", def: "done" },
+      { id: "sj3", title: "개인 애드센스 등록 & 검토 요청", desc: "oouuu1@gmail.com (염현주 · 주소 301)", def: "done" },
+      { id: "sj4", title: "구글 애드센스 승인 대기", desc: "매일 10:30 자동 체크 예약됨", def: "doing" },
+      { id: "sj5", title: "광고 배너 연결 & SNS 홍보", desc: "승인 직후 슬롯 연결 후 스레드·인스타 공유", def: "wait" },
+      { id: "sj6", title: "구글 플레이스토어 앱 출시 (선택)", desc: "웹 반응 본 뒤 등록비 $25 결제 여부 결정", def: "wait" }
+    ]
+  },
+  {
+    id: "postype",
+    emoji: "📝",
+    name: "포스타입 템플릿",
+    sub: "스마트스토어 템플릿 4,900P · 사은품 연계",
+    badge: { text: "로그인 대기", cls: "doing" },
+    now: "판매 원고·이미지·배포 zip 제작 완료 · 구글 계정(oouuu2) 로그인 연결 후 업로드 대기",
+    steps: [
+      { id: "pt1", title: "판매 상품·유료 구조 확정", desc: "스마트스토어 키워드·마진 템플릿 (4,900P)", def: "done" },
+      { id: "pt2", title: "판매 원고·미리보기 6장·zip 제작", desc: "Drive 사은품 링크까지 준비 완료", def: "done" },
+      { id: "pt3", title: "포스타입 구글 계정 확인", desc: "oouuu2@gmail.com 가입 완료 확인됨", def: "done" },
+      { id: "pt4", title: "포스타입 로그인 연결 & 프로필 등록", desc: "피클 팀 세션 연결 후 진행 대기", def: "doing" },
+      { id: "pt5", title: "유료 포스트 게시 & 크몽 사은품 연동", desc: "4,900P 판매 페이지 오픈 + 리뷰어 발송", def: "wait" }
+    ]
+  }
+];
+
+const ORDER = ["wait", "doing", "done"];
+const ICON = { wait: "○", doing: "▶", done: "✓" };
+
+function getStepState(step) {
+  try {
+    const v = localStorage.getItem("step_" + step.id);
+    return ORDER.includes(v) ? v : step.def;
+  } catch (e) {
+    return step.def;
+  }
+}
+
+function setStepState(id, value) {
+  try { localStorage.setItem("step_" + id, value); } catch (e) {}
+}
+
+function render() {
+  const sumEl = document.getElementById("summary");
+  const gridEl = document.getElementById("grid");
+  sumEl.innerHTML = "";
+  gridEl.innerHTML = "";
+
+  PROJECTS.forEach((p) => {
+    const doneCount = p.steps.filter(s => getStepState(s) === "done").length;
+    const pct = Math.round((doneCount / p.steps.length) * 100);
+
+    const sc = document.createElement("div");
+    sc.className = "sum-card";
+    sc.innerHTML = `
+      <div class="sum-top"><span class="sum-emoji">${p.emoji}</span><span class="sum-pct">${pct}%</span></div>
+      <div class="sum-name">${p.name}</div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+    `;
+    sc.onclick = () => {
+      const el = document.getElementById("proj-" + p.id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    sumEl.appendChild(sc);
+
+    const card = document.createElement("article");
+    card.className = "proj";
+    card.id = "proj-" + p.id;
+    card.innerHTML = `
+      <div class="proj-head">
+        <div>
+          <h2 class="proj-title">${p.emoji} ${p.name}</h2>
+          <div class="proj-sub">${p.sub}</div>
+        </div>
+        <span class="badge ${p.badge.cls}">${p.badge.text} (${doneCount}/${p.steps.length})</span>
+      </div>
+      <div class="now-box"><strong>지금 상태</strong>${p.now}</div>
+      <ul class="steps"></ul>
+      ${p.link ? `<a class="link-pill" href="${p.link.url}">${p.link.label} ↗</a>` : ""}
+      <div class="memo-wrap">
+        <label class="memo-label" for="memo-${p.id}">내 메모</label>
+        <textarea class="memo" id="memo-${p.id}" placeholder="여기에 메모 남기시면 저장돼요"></textarea>
+      </div>
+    `;
+
+    const ul = card.querySelector(".steps");
+    p.steps.forEach(s => {
+      const st = getStepState(s);
+      const li = document.createElement("li");
+      li.className = "step";
+      li.dataset.state = st;
+      li.innerHTML = `
+        <span class="step-dot">${ICON[st]}</span>
+        <div>
+          <div class="step-title">${s.title}</div>
+          <div class="step-desc">${s.desc}</div>
+        </div>
+      `;
+      li.onclick = () => {
+        const next = ORDER[(ORDER.indexOf(getStepState(s)) + 1) % ORDER.length];
+        setStepState(s.id, next);
+        render();
+      };
+      ul.appendChild(li);
+    });
+
+    const ta = card.querySelector("textarea");
+    let savedMemo = null;
+    try { savedMemo = localStorage.getItem("memo_" + p.id); } catch (e) {}
+    if (savedMemo !== null) ta.value = savedMemo;
+    ta.addEventListener("input", () => {
+      try { localStorage.setItem("memo_" + p.id, ta.value); } catch (e) {}
+    });
+
+    gridEl.appendChild(card);
+  });
+}
+
+render();
+</script>
+</body>
+</html>
