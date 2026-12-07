@@ -4001,12 +4001,13 @@ const YEAR_MIN = 1940, YEAR_MAX = 2030;
 
 function fillYears(sel, def) {
   let html = '';
-  for (let y = YEAR_MAX; y >= YEAR_MIN; y--) html += `<option value="${y}"${y === def ? ' selected' : ''}>${y}year</option>`;
+  for (let y = YEAR_MAX; y >= YEAR_MIN; y--) html += `<option value="${y}"${y === def ? ' selected' : ''}>${y}</option>`;
   sel.innerHTML = html;
 }
+const MON_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 function fillMonths(sel, def) {
   let html = '';
-  for (let m = 1; m <= 12; m++) html += `<option value="${m}"${m === def ? ' selected' : ''}>${m}month</option>`;
+  for (let m = 1; m <= 12; m++) html += `<option value="${m}"${m === def ? ' selected' : ''}>${MON_FULL[m - 1]}</option>`;
   sel.innerHTML = html;
 }
 function daysInMonth(y, m, cal, leap) {
@@ -4020,7 +4021,7 @@ function fillDays(sel, y, m, cal, leap, def) {
   const max = daysInMonth(y, m, cal, leap);
   const cur = def && def <= max ? def : Math.min(+sel.value || 1, max);
   let html = '';
-  for (let d = 1; d <= max; d++) html += `<option value="${d}"${d === cur ? ' selected' : ''}>${d}day</option>`;
+  for (let d = 1; d <= max; d++) html += `<option value="${d}"${d === cur ? ' selected' : ''}>${d}</option>`;
   sel.innerHTML = html;
 }
 function fillTime(sel, placeholder) {
