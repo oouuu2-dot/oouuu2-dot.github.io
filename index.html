@@ -2272,7 +2272,7 @@ function renderToday() {
       <div class="box dont-box">
         <h3><span class="mark no">!</span>오늘 피하면 좋은 것</h3>
         ${noteList(f.dont)}
-        <p class="muted" style="margin-top:10px;font-size:12px">특히 <b style="color:${EL[f.avoid.el].hex}">${f.avoid.color}</b> 계열과 ${f.avoid.act}${josa(f.avoid.act)} 오늘 피하세요.</p>
+        <p class="muted" style="margin-top:10px;font-size:12px">특히 <b style="color:${EL[f.avoid.el].hex}">${f.avoid.color}</b> 계열과 ${f.avoid.act}${josa(f.avoid.act, '은', '는')} 오늘 피하세요.</p>
       </div>
     </div>
 
@@ -2554,7 +2554,7 @@ function yearSummary(ch, yf) {
 }
 function yearAdvice(ch, yf) {
   const a = SIPSIN_ADVICE[yf.s];
-  return `올해는 ‘${SIPSIN[yf.s].key}’의 해입니다. ${a.do[0]} 것이 가장 중요하고, ${a.avoid[0]}${josa(a.avoid[0])} 특히 조심하세요. ${yf.h1 > yf.h2 ? '상반기에 힘을 싣고 하반기에 수확을 정리하는 흐름이 좋습니다.' : '상반기에 기반을 다지고 하반기에 밀고 나가는 흐름이 좋습니다.'}`;
+  return `올해는 ‘${SIPSIN[yf.s].key}’의 해입니다. ${a.do[0]} 것이 가장 중요하고, ${a.avoid[0]}${josa(a.avoid[0], '은', '는')} 특히 조심하세요. ${yf.h1 > yf.h2 ? '상반기에 힘을 싣고 하반기에 수확을 정리하는 흐름이 좋습니다.' : '상반기에 기반을 다지고 하반기에 밀고 나가는 흐름이 좋습니다.'}`;
 }
 function halfText(v, label) {
   return v >= 76 ? `${label}는 기운이 강하게 올라옵니다. 미뤄둔 일을 시작하고, 사람을 만나 제안하세요.`
@@ -4009,15 +4009,6 @@ function updateLeap(year, wrap, chk, label) {
     chk.disabled = false;
     label.textContent = `윤달 (윤${lm}월)`;
   }
-}
-
-/* ---------- 조사 ---------- */
-function josa(word) {
-  const s = String(word || '').trim();
-  if (!s) return '는';
-  const c = s.charCodeAt(s.length - 1);
-  if (c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) ? '은' : '는';
-  return '는';
 }
 
 /* ---------- 토스트 / 복사 ---------- */
