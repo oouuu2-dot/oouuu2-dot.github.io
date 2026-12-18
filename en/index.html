@@ -1,25 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PJ6GG3H2D3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PJ6GG3H2D3');
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tenki(天機) Saju — daily fortune, four pillars, 2026 outlook, compatibility, talisman</title>
 <meta name="description" content="Traditional Korean Four Pillars reading from your birth date and time. A full pillar chart and Five Elements analysis on the lunar-calendar basis, today’s fortune, the 2026 Byeong-o new-year outlook, compatibility with a lover, friend or family member, and a custom talisman wallpaper that fills the element you lack — with fire and water resting places, all in one place.">
 <meta name="keywords" content="saju, four pillars, Korean astrology, today’s fortune, 2026 fortune, new year fortune, compatibility, couple compatibility, five elements, ten gods, day pillar, talisman, phone wallpaper, fire meditation, water meditation">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://oouuu2-dot.github.io/en/">
-<link rel="alternate" hreflang="ko" href="https://oouuu2-dot.github.io/">
-<link rel="alternate" hreflang="ja" href="https://oouuu2-dot.github.io/jp/">
-<link rel="alternate" hreflang="en" href="https://oouuu2-dot.github.io/en/">
-<link rel="alternate" hreflang="x-default" href="https://oouuu2-dot.github.io/">
+<link rel="canonical" href="https://oouuu2-dot.github.io/en/"><link rel="alternate" hreflang="ko" href="/"><link rel="alternate" hreflang="ja" href="/jp/"><link rel="alternate" hreflang="en" href="/en/"><link rel="alternate" hreflang="x-default" href="/">
 <meta name="theme-color" content="#0d0b09">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oouuu2-dot.github.io/en/">
@@ -27,18 +15,6 @@
 <meta property="og:title" content="Tenki(天機) Saju — daily fortune, four pillars, 2026 outlook, compatibility, talisman">
 <meta property="og:description" content="Read the grain of who you are from your birth date and time. A pillar chart on the lunar-calendar basis, today’s fortune, the 2026 outlook, compatibility and a custom talisman wallpaper, all free.">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ko_KR">
-<meta property="og:locale:alternate" content="ja_JP">
-<meta property="og:image" content="https://oouuu2-dot.github.io/og/og-en.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Tenki Saju — four pillars, daily fortune, compatibility, talisman">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tenki(天機) Saju — daily fortune, four pillars, 2026 outlook, compatibility, talisman">
-<meta name="twitter:description" content="Read the grain of who you are from your birth date and time. A pillar chart on the lunar-calendar basis, today’s fortune, the 2026 outlook, compatibility and a custom talisman wallpaper, all free.">
-<meta name="twitter:image" content="https://oouuu2-dot.github.io/og/og-en.png">
-<meta name="twitter:image:alt" content="Tenki Saju — four pillars, daily fortune, compatibility, talisman">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0b09'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c8a96a' font-family='serif'%3E%E5%A4%A9%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Tenki Saju","alternateName":"天機 四柱","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"en","description":"A traditional Four Pillars reading from your birth date and time, today's fortune, the 2026 outlook, compatibility","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
@@ -1170,7 +1146,7 @@ body.modal-open{overflow:hidden}
       <p>Because this site keeps no personal information of its own, there is nothing to request access to, correct or delete. Information in a share link is under your control: simply do not create the link, or clear your browser history.</p>
 
       <h3>6. Changes to this policy and contact</h3>
-      <p>Changes to this policy will be posted on this page, and important changes will be announced with an effective date. For enquiries, please open an issue in the GitHub repository (oouuu2-dot/ai-team-room).</p>
+      <p>Changes to this policy will be posted on this page, and important changes will be announced with an effective date. For enquiries, please email oouuu2@gmail.com or open an issue in the GitHub repository (oouuu2-dot/ai-team-room).</p>
       <p class="fine">※ For details of how Google handles advertising data, see <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google’s advertising policies</a>.</p>
     </div>
   </div>
@@ -4009,13 +3985,12 @@ const YEAR_MIN = 1940, YEAR_MAX = 2030;
 
 function fillYears(sel, def) {
   let html = '';
-  for (let y = YEAR_MAX; y >= YEAR_MIN; y--) html += `<option value="${y}"${y === def ? ' selected' : ''}>${y}</option>`;
+  for (let y = YEAR_MAX; y >= YEAR_MIN; y--) html += `<option value="${y}"${y === def ? ' selected' : ''}>${y}year</option>`;
   sel.innerHTML = html;
 }
-const MON_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 function fillMonths(sel, def) {
   let html = '';
-  for (let m = 1; m <= 12; m++) html += `<option value="${m}"${m === def ? ' selected' : ''}>${MON_FULL[m - 1]}</option>`;
+  for (let m = 1; m <= 12; m++) html += `<option value="${m}"${m === def ? ' selected' : ''}>${m}month</option>`;
   sel.innerHTML = html;
 }
 function daysInMonth(y, m, cal, leap) {
@@ -4029,7 +4004,7 @@ function fillDays(sel, y, m, cal, leap, def) {
   const max = daysInMonth(y, m, cal, leap);
   const cur = def && def <= max ? def : Math.min(+sel.value || 1, max);
   let html = '';
-  for (let d = 1; d <= max; d++) html += `<option value="${d}"${d === cur ? ' selected' : ''}>${d}</option>`;
+  for (let d = 1; d <= max; d++) html += `<option value="${d}"${d === cur ? ' selected' : ''}>${d}day</option>`;
   sel.innerHTML = html;
 }
 function fillTime(sel, placeholder) {
