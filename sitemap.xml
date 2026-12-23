@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  천기 사주 sitemap.xml — 2026-12-23 개정
+  · 실제로 200 응답이 되는 URL만 11개 수록 (홈 3 + 칼럼 허브 1 + 칼럼 3 + 정책 4).
+  · lastmod: 2026-12-23 = 이번 개정으로 내용이 바뀐 URL / 2026-12-07 = 변경 없는 URL(jp·en, 종전 값 유지).
+  · hreflang: 세 언어가 모두 있는 홈 묶음에만 ko/ja/en/x-default 4줄 반복. 번역본이 없는 칼럼·정책 페이지에는 넣지 않음.
+  · 실제 배포일이 2026-12-23 이후라면 새로 바뀐 URL(/·/column/…·정책 4개)의 lastmod를 배포일로 바꿔 주세요.
+-->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- ===== 홈 3언어 (hreflang 그룹) ===== -->
   <url>
     <loc>https://oouuu2-dot.github.io/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://oouuu2-dot.github.io/"/>
@@ -30,5 +39,57 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://oouuu2-dot.github.io/jp/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://oouuu2-dot.github.io/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://oouuu2-dot.github.io/"/>
+  </url>
+
+  <!-- ===== 사주 칼럼 허브 + 1주차 칼럼 3편 (ko 단독 → alternate 없음) ===== -->
+  <url>
+    <loc>https://oouuu2-dot.github.io/column/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://oouuu2-dot.github.io/column/how-saju-is-cast.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://oouuu2-dot.github.io/column/ilgan-10-types.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://oouuu2-dot.github.io/column/2027-jeongmi-outlook.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- ===== 정책·신뢰 페이지 (ko) ===== -->
+  <url>
+    <loc>https://oouuu2-dot.github.io/about/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://oouuu2-dot.github.io/contact/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://oouuu2-dot.github.io/privacy/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://oouuu2-dot.github.io/terms/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>
